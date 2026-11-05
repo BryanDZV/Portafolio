@@ -101,7 +101,7 @@ export default function AboutProfile({ data }: AboutProfileProps) {
                 key={exp.id}
                 className="relative pl-8 border-l-2 border-primary"
               >
-                <div className="absolute w-4 h-4 bg-primary rounded-full -left-[9px] top-1.5 ring-4 ring-background" />
+                <div className="absolute w-4 h-4 bg-primary rounded-full -left-9px top-1.5 ring-4 ring-background" />
 
                 <header className="mb-3">
                   <h3 className="text-xl font-bold text-foreground">

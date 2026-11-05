@@ -127,7 +127,7 @@ export function ProjectsSection({
             scaleX: shouldReduceMotion ? 0 : 1,
             opacity: shouldReduceMotion ? 0 : isInView ? 1 : 0.85,
           }}
-          className="absolute top-0 left-0 right-0 h-0.5 bg-primary origin-left z-[100] pointer-events-none"
+          className="absolute top-0 left-0 right-0 h-0.5 bg-primary origin-left z-100 pointer-events-none"
         />
 
         <div className="w-full px-[10vw] shrink-0 z-20 mb-2 md:mb-4 mt-2 md:mt-0">
