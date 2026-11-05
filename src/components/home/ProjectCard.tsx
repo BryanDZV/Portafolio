@@ -2,8 +2,9 @@
 
 import { useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { m } from "framer-motion";
-import { Code2, ExternalLink, Terminal } from "lucide-react";
+import { BookOpen, Code2, ExternalLink, Terminal } from "lucide-react";
 import { use3DTilt } from "@/hooks/use3DTilt";
 import { IconBrandGithub } from "@tabler/icons-react";
 import {
@@ -12,12 +13,24 @@ import {
   TechIconGlyph,
 } from "@/lib/tech-icons";
 
+// QUE HACE: Agrupa las etiquetas localizadas que necesita la tarjeta.
+// POR QUE SE ELIGIO: Mantener el componente presentacional desacoplado del diccionario completo
+// evita acoplar el atomo a la estructura i18n y facilita reutilizarlo y testearlo.
+export interface ProjectCardLabels {
+  viewCode: string;
+  viewDemo: string;
+  noImage: string;
+  more: string;
+}
+
 type ProjectCardProps = {
   title: string;
   imageUrl?: string;
   techStack?: string[];
   liveUrl?: string | null;
   githubUrl?: string | null;
+  moreHref: string;
+  labels: ProjectCardLabels;
 };
 const CARD_PERSPECTIVE_CLASS =
   "w-full h-full flex justify-center pointer-events-auto [perspective:1200px]";
@@ -51,12 +64,19 @@ const CARD_LINK_CLASS =
 const CARD_DEMO_LINK_CLASS =
   "group flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold font-mono text-white shadow-lg transition-all hover:bg-primary/90 md:gap-2.5 md:text-base hover:text-cyan-500";
 
+const CARD_MORE_WRAPPER_CLASS = "mt-4 shrink-0";
+
+const CARD_MORE_LINK_CLASS =
+  "flex w-full items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm font-bold font-mono text-primary transition-all hover:bg-primary hover:text-white dark:border-white/10 dark:bg-black/40 dark:text-white";
+
 export function ProjectCard({
   title,
   imageUrl,
   techStack = [],
   liveUrl,
   githubUrl,
+  moreHref,
+  labels,
 }: ProjectCardProps) {
   const { ref, onMouseMove, onMouseLeave } = use3DTilt();
 
@@ -103,7 +123,7 @@ export function ProjectCard({
           ) : (
             <div className="flex h-full w-full items-center justify-center rounded-xl border border-border bg-secondary/50">
               <span className="font-mono text-sm text-muted-foreground">
-                Sin imagen
+                {labels.noImage}
               </span>
             </div>
           )}
@@ -142,7 +162,7 @@ export function ProjectCard({
               whileTap={{ scale: 0.95 }}
               className={CARD_LINK_CLASS}
             >
-              <IconBrandGithub size={16} /> Ver Código
+              <IconBrandGithub size={16} /> {labels.viewCode}
             </m.a>
           ) : (
             <span />
@@ -158,9 +178,23 @@ export function ProjectCard({
               whileTap={{ scale: 0.95 }}
               className={CARD_DEMO_LINK_CLASS}
             >
-              <ExternalLink size={14} /> Demo Web
+              <ExternalLink size={14} /> {labels.viewDemo}
             </m.a>
           ) : null}
+        </div>
+
+        <div
+          style={{ transform: "translateZ(40px)" }}
+          className={CARD_MORE_WRAPPER_CLASS}
+        >
+          <Link
+            href={moreHref}
+            data-cursor="pointer"
+            className={CARD_MORE_LINK_CLASS}
+          >
+            <BookOpen className="h-4 w-4" />
+            {labels.more}
+          </Link>
         </div>
       </m.div>
     </div>

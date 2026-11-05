@@ -8,21 +8,8 @@ import { ProjectCard } from "./ProjectCard";
 import { AnimatedSplitTitle } from "@/components/ui/AnimatedSplitTitle";
 import { getInViewReveal, STANDARD_EASE } from "@/components/ui/motion-presets";
 import type { Project } from "@/types/Project";
+import type { ProjectsDictionary } from "@/types/ProjectSection";
 import { ArrowDownUp, Send } from "lucide-react";
-
-// QUE HACE: Define la estructura estricta del JSON que esperamos recibir del servidor para esta sección.
-interface ProjectsDictionary {
-  title1: string;
-  title2: string;
-  subtitle: string;
-  frontend: string;
-  backend: string;
-  fullStack: string;
-  orderButton: string;
-  cta: string;
-  cta_subtitle: string;
-  cta_button: string;
-}
 
 type ProjectCategory = "frontend" | "backend" | "fullStack";
 
@@ -106,6 +93,7 @@ export function ProjectsSection({
   dictionary,
 }: ProjectsSectionProps) {
   const { lang } = useParams<{ lang: string }>();
+  const currentLang = lang ?? "es";
   const shouldReduceMotion = useReducedMotion() ?? false;
   const targetRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(targetRef, { amount: 0.05 });
@@ -203,6 +191,13 @@ export function ProjectsSection({
                             techStack={project.techStack}
                             liveUrl={project.liveUrl}
                             githubUrl={project.githubUrl}
+                            moreHref={`/${currentLang}/proyectos/${project.id}`}
+                            labels={{
+                              viewCode: dictionary.viewCode,
+                              viewDemo: dictionary.viewDemo,
+                              noImage: dictionary.noImage,
+                              more: dictionary.more,
+                            }}
                           />
                         ))
                       )}
@@ -212,7 +207,7 @@ export function ProjectsSection({
               })}
 
               <div className={`${SECTION_STAGE_CLASS} pointer-events-auto`}>
-                <FinalCTA dictionary={dictionary} lang={lang ?? "es"} />
+                <FinalCTA dictionary={dictionary} lang={currentLang} />
               </div>
             </>
           )}

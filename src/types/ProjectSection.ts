@@ -10,4 +10,8 @@ export interface ProjectsDictionary {
   cta: string;
   cta_subtitle: string;
   cta_button: string;
+  viewCode: string;
+  viewDemo: string;
+  noImage: string;
+  more: string;
 }

@@ -21,6 +21,23 @@ jest.mock("next/image", () => ({
   ),
 }));
 
+jest.mock("next/link", () => ({
+  __esModule: true,
+  default: ({
+    href,
+    children,
+    ...props
+  }: {
+    href: string;
+    children: React.ReactNode;
+    [key: string]: unknown;
+  }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
+
 jest.mock("framer-motion", () => ({
   m: {
     div: ({
@@ -41,6 +58,13 @@ jest.mock("framer-motion", () => ({
 }));
 
 describe("ProjectCard", () => {
+  const labels = {
+    viewCode: "Ver Código",
+    viewDemo: "Demo Web",
+    noImage: "Sin imagen",
+    more: "Más sobre el proyecto",
+  };
+
   beforeEach(() => {
     mockUse3DTilt.mockReturnValue({
       ref: createRef<HTMLDivElement>(),
@@ -59,6 +83,8 @@ describe("ProjectCard", () => {
         techStack={["React", "Next.js", "Tailwind"]}
         liveUrl="https://demo.example.com"
         githubUrl="https://github.com/example/portfolio"
+        moreHref="/es/proyectos/1"
+        labels={labels}
       />,
     );
 
@@ -80,10 +106,20 @@ describe("ProjectCard", () => {
       "href",
       "https://demo.example.com",
     );
+    expect(
+      screen.getByRole("link", { name: /más sobre el proyecto/i }),
+    ).toHaveAttribute("href", "/es/proyectos/1");
   });
 
   it("renders the image fallback and hides optional links when urls are missing", () => {
-    render(<ProjectCard title="Minimal Card" techStack={[]} />);
+    render(
+      <ProjectCard
+        title="Minimal Card"
+        techStack={[]}
+        moreHref="/es/proyectos/2"
+        labels={labels}
+      />,
+    );
 
     expect(screen.getByText("Sin imagen")).toBeInTheDocument();
     expect(
@@ -92,5 +128,8 @@ describe("ProjectCard", () => {
     expect(
       screen.queryByRole("link", { name: /demo web/i }),
     ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /más sobre el proyecto/i }),
+    ).toHaveAttribute("href", "/es/proyectos/2");
   });
 });

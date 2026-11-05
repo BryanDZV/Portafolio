@@ -102,7 +102,20 @@
     "orderButton": "Show Full Stack first",
     "cta": "LET'S TALK.",
     "cta_subtitle": "Have an idea in mind? Discover how we can build your next big project.",
-    "cta_button": "Start Project"
+    "cta_button": "Start Project",
+    "viewCode": "View Code",
+    "viewDemo": "Live Demo",
+    "noImage": "No image",
+    "more": "More about the project"
+  },
+  "projectDetail": {
+    "backLink": "Back to projects",
+    "overviewTitle": "About the project",
+    "technologiesTitle": "Technologies",
+    "viewCode": "View Code",
+    "viewDemo": "Live Demo",
+    "notFoundTitle": "Project not found",
+    "notFoundDescription": "The project you are looking for does not exist or is no longer available."
   },
   "footer": {
     "tagline": "Designing and building digital systems. Transforming coffee and logic into immersive experiences.",

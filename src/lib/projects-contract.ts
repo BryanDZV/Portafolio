@@ -4,6 +4,7 @@ export interface ApiProject {
   id: string;
   title: string;
   description: string;
+  longDescription: string | null;
   imageUrl: string;
   techStack: string[];
   liveUrl: string | null;
@@ -20,6 +21,7 @@ export function toApiProject(project: Project): ApiProject {
     id: project.id,
     title: project.title,
     description: project.description,
+    longDescription: project.longDescription ?? null,
     imageUrl: project.imageUrl,
     techStack: project.techStack,
     liveUrl: project.liveUrl ?? null,

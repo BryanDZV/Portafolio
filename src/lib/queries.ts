@@ -32,3 +32,11 @@ export async function getProjects(): Promise<Project[]> {
     return []; // Devolvemos un array vacío para que no explote la UI si el backend está apagado
   }
 }
+
+// QUE HACE: Devuelve un único proyecto por id desde la lista cacheada.
+// POR QUE SE ELIGIO: Reutiliza la caché y revalidación de `getProjects` (mismo tag y revalidate),
+// evitando una petición extra al backend dentro de la ventana de caché.
+export async function getProjectById(id: string): Promise<Project | null> {
+  const projects = await getProjects();
+  return projects.find((project) => project.id === id) ?? null;
+}
