@@ -71,43 +71,14 @@ export function useMouseTrail() {
   }, [isReady, shouldReduceMotion, hasFinePointer]);
 
   useEffect(() => {
-    // QUE HACE: Retrasa la activación matemática del cursor hasta que la web ha terminado de cargar lo importante.
-    // POR QUE SE ELIGIO: requestIdleCallback ejecuta este código pesado solo cuando el procesador del móvil está "aburrido" (idle). Salva el Total Blocking Time (TBT).
-    // APRENDE MAS: https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback
+    // QUE HACE: Retrasa brevemente la activación del cursor personalizado.
+    // POR QUE SE ELIGIO: Un temporizador estándar evita depender de APIs opcionales; aquí solo difiere una actualización de estado.
     if (shouldReduceMotion) return;
 
-    let timeoutId: number | undefined;
-    let idleId: number | undefined;
-    let didSetReady = false;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const windowWithIdleApi = window as any;
-
-    const setReady = () => {
-      if (!didSetReady) {
-        didSetReady = true;
-        setIsReady(true);
-      }
-    };
-
-    const fallbackTimeoutId = window.setTimeout(setReady, 1200);
-
-    if (typeof windowWithIdleApi.requestIdleCallback === "function") {
-      idleId = windowWithIdleApi.requestIdleCallback(setReady, {
-        timeout: 1200,
-      });
-    } else {
-      timeoutId = window.setTimeout(setReady, 150);
-    }
+    const timeoutId = window.setTimeout(() => setIsReady(true), 150);
 
     return () => {
-      if (
-        idleId !== undefined &&
-        typeof windowWithIdleApi.cancelIdleCallback === "function"
-      ) {
-        windowWithIdleApi.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-      window.clearTimeout(fallbackTimeoutId);
+      window.clearTimeout(timeoutId);
     };
   }, [shouldReduceMotion]);
 
