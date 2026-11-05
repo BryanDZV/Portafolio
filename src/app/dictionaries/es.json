@@ -89,6 +89,13 @@
         "company": "Formación Técnica",
         "period": "Actualidad",
         "description": "Desarrollo de aplicaciones web Full Stack. Especialización en la creación de APIs y consumo de las mismas a través de interfaces modernas."
+      },
+      {
+        "id": 2,
+        "role": "Bootcamp Full-Stack Developer (+400h)",
+        "company": "Upgrade Hub",
+        "period": "2024",
+        "description": "Formación intensiva de más de 400 horas en desarrollo Full Stack, abarcando frontend, backend, bases de datos y despliegue de aplicaciones web."
       }
     ]
   },

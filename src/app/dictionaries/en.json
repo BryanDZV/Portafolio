@@ -89,6 +89,13 @@
         "company": "Technical Education",
         "period": "Present",
         "description": "Full Stack web application development. Specialized in API creation and integration through modern interfaces."
+      },
+      {
+        "id": 2,
+        "role": "Full-Stack Developer Bootcamp (+400h)",
+        "company": "Upgrade Hub",
+        "period": "2024",
+        "description": "Intensive 400+ hour Full Stack training covering frontend, backend, databases, and web application deployment."
       }
     ]
   },

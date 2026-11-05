@@ -12,6 +12,17 @@ export default async function AboutPage({
   const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
+  // El timeline se muestra con lo más reciente arriba: los periodos sin año
+  // (p. ej. "Actualidad" / "Present") se consideran los más recientes.
+  const getExperienceYear = (period: string) => {
+    const year = period.match(/\d{4}/);
+    return year ? Number(year[0]) : Number.POSITIVE_INFINITY;
+  };
+
+  const experiences = [...dictionary.about.experiences].sort(
+    (a, b) => getExperienceYear(b.period) - getExperienceYear(a.period),
+  );
+
   // Mapeamos los datos del diccionario para que cumplan estrictamente el contrato AboutPageData
   // IMPORTANTE: Asegúrate de añadir esta estructura a tus archivos JSON (es.json y en.json)
   const aboutData: AboutPageData = {
@@ -25,7 +36,7 @@ export default async function AboutPage({
     coreSkillsTitle: dictionary.about.coreSkillsTitle,
     coreSkills: dictionary.about.coreSkills,
     experienceTitle: dictionary.about.experienceTitle,
-    experiences: dictionary.about.experiences,
+    experiences,
   };
 
   return (
