@@ -78,7 +78,7 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
 
         {/* ===== COLUMNA DERECHA: AVATAR ===== */}
         <div className="flex justify-center">
-          <div className="relative w-[70%] max-w  rounded-full p-1 bg-linear-to from-primary via-purple-500 to-cyan-500 ">
+          <div className="relative w-[70%] max-w  rounded-full p-1 bg-linear-to-br from-primary via-purple-500 to-cyan-500 ">
             <div className="w-full h-full rounded-full overflow-hidden bg-background">
               <video
                 src="/avatar.webm"
