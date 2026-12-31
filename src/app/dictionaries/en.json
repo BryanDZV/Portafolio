@@ -5,7 +5,8 @@
     "title2": "Bryan Zavala.",
     "subtitle": "Full Stack Developer",
     "description": "Welcome to my portfolio. Here you'll find a selection of projects that reflect the technology I use.",
-    "cta_button": "VIEW PROJECTS"
+    "cta_button": "VIEW PROJECTS",
+    "imageAlt": "Photo of Bryan Zavala"
   },
   "about": {
     "title": "About Me",

@@ -5,4 +5,5 @@ export interface HeroDictionary {
   subtitle: string;
   description: string;
   cta_button: string;
+  imageAlt: string;
 }

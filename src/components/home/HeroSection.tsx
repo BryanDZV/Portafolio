@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { m, useInView, useReducedMotion } from "framer-motion";
 import { Terminal, Sparkles } from "lucide-react";
@@ -66,7 +67,7 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
           <a href="#proyectos">
             <Button
               size="lg"
-              className="h-14 px-10 rounded-2xl bg-primary text-white shadow-xl border-none"
+              className="h-14 px-10 rounded-2xl bg-primary text-white shadow-xl border-none transition-colors duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Terminal className="mr-3 h-5 w-5" /> {dictionary.cta_button}
             </Button>
@@ -78,15 +79,16 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
 
         {/* ===== COLUMNA DERECHA: AVATAR ===== */}
         <div className="flex justify-center">
-          <div className="relative w-[70%] max-w  rounded-full p-1 bg-linear-to-br from-primary via-purple-500 to-cyan-500 ">
-            <div className="w-full h-full rounded-full overflow-hidden bg-background">
-              <video
-                src="/avatar.webm"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover "
+          <div className="relative aspect-square w-[70%] max-w-sm rounded-full bg-linear-to-br from-primary via-purple-500 to-cyan-500 p-1">
+            <div className="h-full w-full overflow-hidden rounded-full bg-background">
+              <Image
+                src="/images/bryan-zavala.jpg"
+                alt={dictionary.imageAlt}
+                width={1080}
+                height={1080}
+                sizes="(max-width: 768px) 70vw, (max-width: 1280px) 33vw, 384px"
+                priority
+                className="h-full w-full object-cover"
               />
             </div>
           </div>
