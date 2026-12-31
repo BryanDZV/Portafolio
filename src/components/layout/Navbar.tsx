@@ -219,21 +219,27 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
 
         <div className="w-px h-4 bg-border"></div>
 
-        <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
-          <Link
-            href={authItem.href}
-            aria-label={authItem.ariaLabel}
-            className={cn(
-              DESKTOP_LINK_CLASS,
-              "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
-            )}
-          >
-            <authItem.Icon className="w-4 h-4" />
-            <span>{authItem.label}</span>
-          </Link>
-        </m.div>
+        {isLoggedIn && (
+          <>
+            <m.div
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+            >
+              <Link
+                href={authItem.href}
+                aria-label={authItem.ariaLabel}
+                className={cn(
+                  DESKTOP_LINK_CLASS,
+                  "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
+                )}
+              >
+                <authItem.Icon className="w-4 h-4" />
+                <span>{authItem.label}</span>
+              </Link>
+            </m.div>
 
-        <div className="w-px h-4 bg-border"></div>
+            <div className="w-px h-4 bg-border"></div>
+          </>
+        )}
 
         {/*  BOTÓN DE IDIOMAS --- */}
         <LanguageSwitcher currentLang={currentLang} />
@@ -330,20 +336,24 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
                   </Link>
                 ))}
 
-                <div className="my-2 h-px bg-border" />
+                {isLoggedIn && (
+                  <>
+                    <div className="my-2 h-px bg-border" />
 
-                <Link
-                  href={authItem.href}
-                  aria-label={authItem.ariaLabel}
-                  onClick={closeMenu}
-                  className={cn(
-                    MOBILE_LINK_CLASS,
-                    "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
-                  )}
-                >
-                  <authItem.Icon className="h-4 w-4" />
-                  <span>{authItem.label}</span>
-                </Link>
+                    <Link
+                      href={authItem.href}
+                      aria-label={authItem.ariaLabel}
+                      onClick={closeMenu}
+                      className={cn(
+                        MOBILE_LINK_CLASS,
+                        "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
+                      )}
+                    >
+                      <authItem.Icon className="h-4 w-4" />
+                      <span>{authItem.label}</span>
+                    </Link>
+                  </>
+                )}
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
