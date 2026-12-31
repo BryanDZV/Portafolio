@@ -9,9 +9,13 @@ import type { ProjectsDictionary } from "@/types/ProjectSection";
 
 type HomeProjectsLoaderProps = {
   dictionary: ProjectsDictionary;
+  variant?: "featured" | "all";
 };
 
-export function HomeProjectsLoader({ dictionary }: HomeProjectsLoaderProps) {
+export function HomeProjectsLoader({
+  dictionary,
+  variant = "featured",
+}: HomeProjectsLoaderProps) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -52,8 +56,16 @@ export function HomeProjectsLoader({ dictionary }: HomeProjectsLoaderProps) {
     return <ColdStartLoader />;
   }
 
+  if (variant === "featured") {
+    return (
+      <SectionTransition>
+        <ProjectsSection projects={projects} dictionary={dictionary} />
+      </SectionTransition>
+    );
+  }
+
   return (
-    <SectionTransition delay={0.8}>
+    <SectionTransition>
       <ProjectsSection projects={projects} dictionary={dictionary} />
     </SectionTransition>
   );

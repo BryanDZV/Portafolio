@@ -27,7 +27,7 @@ export default function ProjectDetail({
   return (
     <article className="mx-auto max-w-4xl">
       <Link
-        href={`/${lang}/#proyectos`}
+        href={`/${lang}/proyectos`}
         aria-label={dictionary.backLink}
         className="group inline-flex items-center gap-2 rounded-md border border-transparent px-2 py-1 text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >

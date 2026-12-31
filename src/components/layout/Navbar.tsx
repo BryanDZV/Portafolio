@@ -93,7 +93,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
 
   const navItems = [
     {
-      href: `/${currentLang}/#proyectos`,
+      href: `/${currentLang}/proyectos`,
       label: dictionary.projects,
       ariaLabel: dictionary.aria.projects,
       Icon: Briefcase,

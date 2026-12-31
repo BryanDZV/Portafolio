@@ -23,7 +23,7 @@ export default async function ProjectDetailPage({
             {dictionary.projectDetail.notFoundDescription}
           </p>
           <Link
-            href={`/${lang}/#proyectos`}
+            href={`/${lang}/proyectos`}
             className="inline-flex items-center justify-center rounded-2xl bg-primary px-8 py-3 font-medium text-white shadow-xl transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {dictionary.projectDetail.backLink}

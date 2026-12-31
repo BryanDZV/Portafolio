@@ -87,7 +87,7 @@ export function Footer({
               {/* QUE HACE: Rutas numéricas con idioma dinámico */}
               {/* POR QUE SE ELIGIO: Garantiza que la navegación funcione desde cualquier página preservando el idioma actual (ej: desde /es/contacto → /es/#hero) */}
               <Link
-                href={`/${lang}/#proyectos`}
+                href={`/${lang}/proyectos`}
                 className="rounded-md border border-transparent px-2 py-1 text-base text-muted-foreground outline-none transition-all duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {dictionary.nav_projects}

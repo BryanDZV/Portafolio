@@ -1,15 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { useParams } from "next/navigation";
-import { m, useInView, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ProjectCard } from "./ProjectCard";
-import { AnimatedSplitTitle } from "@/components/ui/AnimatedSplitTitle";
-import { getInViewReveal, STANDARD_EASE } from "@/components/ui/motion-presets";
+import { FinalCTA } from "./FinalCTA";
+import { getInViewReveal } from "@/components/ui/motion-presets";
 import type { Project } from "@/types/Project";
 import type { ProjectsDictionary } from "@/types/ProjectSection";
-import { ArrowDownUp, Send } from "lucide-react";
+import { ArrowDownUp } from "lucide-react";
 
 type ProjectCategory = "frontend" | "backend" | "fullStack";
 
@@ -95,8 +94,6 @@ export function ProjectsSection({
   const { lang } = useParams<{ lang: string }>();
   const currentLang = lang ?? "es";
   const shouldReduceMotion = useReducedMotion() ?? false;
-  const targetRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(targetRef, { amount: 0.05 });
   const [fullStackFirst, setFullStackFirst] = useState(false);
   const headingReveal = getInViewReveal({
     shouldReduceMotion,
@@ -116,29 +113,14 @@ export function ProjectsSection({
 
   return (
     <section
-      ref={targetRef}
       id="proyectos"
       className="relative bg-transparent z-10 pointer-events-none"
     >
       <div className="flex flex-col gap-12 md:gap-16 pointer-events-none pt-4 md:pt-8 pb-4">
-        <m.div
-          aria-hidden="true"
-          style={{
-            scaleX: shouldReduceMotion ? 0 : 1,
-            opacity: shouldReduceMotion ? 0 : isInView ? 1 : 0.85,
-          }}
-          className="absolute top-0 left-0 right-0 h-0.5 bg-primary origin-left z-100 pointer-events-none"
-        />
-
-        <div className="w-full px-6 md:px-[10vw] shrink-0 z-20 mb-2 md:mb-4 mt-2 md:mt-0">
-          <AnimatedSplitTitle
-            as="h2"
-            line1={dictionary.title1}
-            line2={dictionary.title2}
-            viewportAmount={0.35}
-            className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter italic text-foreground drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
-            line2ClassName="text-not-italic"
-          />
+        <div className="mx-auto w-full max-w-7xl px-6 md:px-12 shrink-0 z-20 mb-2 md:mb-4 mt-2 md:mt-0">
+          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+            {dictionary.title1}
+          </h1>
           <m.p
             initial={headingReveal.initial}
             whileInView={headingReveal.whileInView}
@@ -155,7 +137,7 @@ export function ProjectsSection({
             <SectionEmptyState message="Esperando datos..." />
           ) : (
             <>
-              <div className="pointer-events-auto mb-8 flex justify-end px-6 md:px-[10vw]">
+              <div className="pointer-events-auto mx-auto mb-8 flex w-full max-w-7xl justify-end px-6 md:px-12">
                 <button
                   type="button"
                   onClick={() => setFullStackFirst((current) => !current)}
@@ -172,11 +154,11 @@ export function ProjectsSection({
                 return (
                   <section
                     key={section.key}
-                    className="pointer-events-auto px-6 pb-16 md:px-[10vw] md:pb-24"
+                    className="pointer-events-auto mx-auto w-full max-w-7xl px-6 pb-16 md:px-12 md:pb-24"
                   >
                     <div className={SECTION_HEADER_CLASS}>
                       <div>
-                        <h3 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight text-foreground drop-shadow-[0_8px_22px_rgba(0,0,0,0.28)] uppercase">
+                        <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                           {section.title}
                         </h3>
                       </div>
@@ -190,6 +172,7 @@ export function ProjectsSection({
                           <ProjectCard
                             key={project.id}
                             title={project.title}
+                            description={project.description}
                             imageUrl={project.imageUrl}
                             techStack={project.techStack}
                             liveUrl={project.liveUrl}
@@ -217,56 +200,5 @@ export function ProjectsSection({
         </div>
       </div>
     </section>
-  );
-}
-
-function FinalCTA({
-  dictionary,
-  lang,
-}: {
-  dictionary: ProjectsDictionary;
-  lang: string;
-}) {
-  return (
-    <div className="flex w-full flex-col items-center justify-center px-4 text-center">
-      <AnimatedSplitTitle
-        as="h2"
-        line1={dictionary.cta}
-        viewportAmount={0.1}
-        className="text-[clamp(2rem,15vw,10rem)] font-black tracking-tighter text-foreground mb-6 whitespace-nowrap uppercase"
-        line1ClassName="text-foreground"
-      />
-
-      {/* <p className="mt-6 text-xl md:text-2xl font-extrabold text-projects-subtitle max-w-2xl px-4 whitespace-normal">
-        {dictionary.cta_subtitle}
-      </p> */}
-
-      <Link
-        href={`/${lang}/contacto`}
-        className="mt-12 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-      >
-        <m.button
-          whileHover={{
-            scale: 1.05,
-            rotate: 2,
-            backgroundColor: "var(--primary)",
-          }}
-          whileTap={{
-            scale: 0.95,
-            rotate: -2,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 400,
-            damping: 17,
-            ease: STANDARD_EASE,
-          }}
-          className="flex items-center gap-3 rounded-2xl bg-primary px-10 py-5 -xl font-medium text-white shadow-xl outline-none transition-colors duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <Send className="w-6 h-6" />
-          {dictionary.cta_button}
-        </m.button>
-      </Link>
-    </div>
   );
 }
