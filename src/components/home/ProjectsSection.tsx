@@ -225,12 +225,12 @@ function FinalCTA({
   lang: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center text-center">
+    <div className="flex w-full flex-col items-center justify-center px-4 text-center">
       <AnimatedSplitTitle
         as="h2"
         line1={dictionary.cta}
         viewportAmount={0.1}
-        className="text-[18vw] md:text-9xl lg:text-[10rem] font-black tracking-tighter text-foreground mb-6 whitespace-nowrap uppercase"
+        className="text-[clamp(2rem,15vw,10rem)] font-black tracking-tighter text-foreground mb-6 whitespace-nowrap uppercase"
         line1ClassName="text-foreground"
       />
 
@@ -238,7 +238,10 @@ function FinalCTA({
         {dictionary.cta_subtitle}
       </p> */}
 
-      <Link href={`/${lang}/contacto`} className="mt-12 focus:outline-none">
+      <Link
+        href={`/${lang}/contacto`}
+        className="mt-12 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
         <m.button
           whileHover={{
             scale: 1.05,
@@ -255,7 +258,7 @@ function FinalCTA({
             damping: 17,
             ease: STANDARD_EASE,
           }}
-          className="flex items-center gap-3 rounded-2xl bg-primary px-10 py-5 -xl font-medium text-white shadow-xl outline-none"
+          className="flex items-center gap-3 rounded-2xl bg-primary px-10 py-5 -xl font-medium text-white shadow-xl outline-none transition-colors duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Send className="w-6 h-6" />
           {dictionary.cta_button}

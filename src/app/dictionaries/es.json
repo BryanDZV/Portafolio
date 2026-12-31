@@ -1,11 +1,10 @@
 {
   "hero": {
-    "badge": "Portafolio v1.0",
-    "title1": "Portafolio",
-    "title2": "Bryan Zavala.",
-    "subtitle": "Desarrollador Full Stack",
-    "description": "Bienvenido a mi portafolio . Aquí encontrarás una selección de proyectos que reflejan la tecnología que uso .",
-    "cta_button": "VER PROYECTOS"
+    "title": "Bryan Zavala.",
+    "subtitle": "Desarrollador Full Stack · Java, Spring Boot y React",
+    "description": "Creo aplicaciones web completas, del backend a la interfaz. Aquí tienes una selección de mis proyectos, con código y demo.",
+    "cta_button": "VER PROYECTOS",
+    "imageAlt": "Foto de Bryan Zavala"
   },
   "about": {
     "title": "Sobre Mí",
@@ -100,8 +99,8 @@
     ]
   },
   "projects": {
-    "title1": "Proyectos",
-    "title2": "2026.",
+    "title1": "Proyectos.",
+    "title2": "",
     "subtitle": "",
     "frontend": "Frontend",
     "backend": "Backend",
@@ -124,12 +123,30 @@
     "notFoundTitle": "Proyecto no encontrado",
     "notFoundDescription": "El proyecto que buscas no existe o ya no está disponible."
   },
+  "nav": {
+    "projects": "Proyectos",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "login": "Iniciar sesión",
+    "dashboard": "Panel",
+    "aria": {
+      "about": "Ir a la sección Sobre mí",
+      "projects": "Ir a la sección de proyectos",
+      "contact": "Ir a la página de contacto",
+      "login": "Ir al inicio de sesión",
+      "dashboard": "Ir al panel de administración",
+      "switchToLight": "Cambiar a modo claro",
+      "switchToDark": "Cambiar a modo oscuro",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "menu": "Menú de navegación"
+    }
+  },
   "footer": {
     "tagline": "Diseñando y construyendo sistemas digitales. Transformando café y lógica en experiencias inmersivas.",
     "navigation_title": "Navegación",
-    "nav_home": "Inicio",
     "nav_projects": "Proyectos",
-    "nav_about": "Sobre Mí",
+    "nav_about": "Sobre mí",
     "nav_contact": "Contacto",
     "back_to_top": "Volver arriba",
     "copyright_rights": "Todos los derechos reservados.",

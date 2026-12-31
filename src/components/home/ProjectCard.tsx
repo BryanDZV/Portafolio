@@ -59,15 +59,15 @@ const CARD_ACTIONS_CLASS =
   "mt-4 flex shrink-0 items-center justify-between border-t border-border pt-4";
 
 const CARD_LINK_CLASS =
-  "group flex items-center gap-2 text-sm font-mono text-black underline decoration-transparent underline-offset-4 transition-all hover:text-cyan-500 dark:text-white dark:hover:text-cyan-400 md:gap-2.5 md:text-base";
+  "group flex items-center gap-2 rounded-sm text-sm font-mono text-black underline decoration-transparent underline-offset-4 transition-all duration-200 hover:text-cyan-500 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-white dark:hover:text-cyan-400 md:gap-2.5 md:text-base";
 
 const CARD_DEMO_LINK_CLASS =
-  "group flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold font-mono text-white shadow-lg transition-all hover:bg-primary/90 md:gap-2.5 md:text-base hover:text-cyan-500";
+  "group flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold font-mono text-white shadow-lg transition-all duration-200 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:gap-2.5 md:text-base hover:text-cyan-500";
 
 const CARD_MORE_WRAPPER_CLASS = "mt-4 shrink-0";
 
 const CARD_MORE_LINK_CLASS =
-  "flex w-full items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm font-bold font-mono text-primary transition-all hover:bg-primary hover:text-white dark:border-white/10 dark:bg-black/40 dark:text-white";
+  "flex w-full items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm font-bold font-mono text-primary transition-all duration-200 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/10 dark:bg-black/40 dark:text-white";
 
 export function ProjectCard({
   title,

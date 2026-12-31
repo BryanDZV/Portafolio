@@ -42,7 +42,7 @@ export default async function DashboardPage({
             <div className="flex items-center gap-7">
               <Link
                 href={`/${lang}`}
-                className="flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 uppercase tracking-wider transition-colors"
+                className="flex items-center gap-2 rounded-sm text-sm font-medium text-cyan-600 hover:text-cyan-500 uppercase tracking-wider transition-colors duration-200 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-cyan-400 dark:hover:text-cyan-300"
               >
                 <ExternalLink className="w-4 h-4" />
                 Ver Web
@@ -50,7 +50,7 @@ export default async function DashboardPage({
               <form action={logoutAction.bind(null, lang)}>
                 <button
                   type="submit"
-                  className="text-sm font-medium text-muted-foreground hover:text-destructive uppercase tracking-wider transition-colors"
+                  className="rounded-sm text-sm font-medium text-muted-foreground hover:text-destructive uppercase tracking-wider transition-colors duration-200 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   Cerrar Sesión
                 </button>
@@ -112,7 +112,7 @@ export default async function DashboardPage({
                           <td className="p-4 text-right flex justify-end gap-4 items-center">
                             <Link
                               href={`/${lang}/dashboard?edit=${project.id}`}
-                              className="text-xs uppercase text-cyan-500 font-bold hover:text-cyan-300 transition-colors"
+                              className="rounded-sm text-xs uppercase text-cyan-600 font-bold hover:text-cyan-500 transition-colors duration-200 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-cyan-400 dark:hover:text-cyan-300"
                             >
                               Editar
                             </Link>
@@ -125,7 +125,7 @@ export default async function DashboardPage({
                             >
                               <button
                                 type="submit"
-                                className="text-xs uppercase font-bold text-destructive hover:text-red-400 transition-colors"
+                                className="rounded-sm text-xs uppercase font-bold text-destructive hover:text-red-500 transition-colors duration-200 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:text-red-400"
                               >
                                 Borrar
                               </button>

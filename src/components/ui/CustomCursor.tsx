@@ -1,107 +1,101 @@
 "use client";
 
 import { m } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useMouseTrail } from "@/hooks/useMouseTrail";
-import { useState, useEffect } from "react";
+
+type CursorMode = "default" | "pointer" | "native";
+
+const NATIVE_CURSOR_SELECTOR =
+  'input, textarea, select, [contenteditable="true"]';
+const POINTER_SELECTOR = 'a, button, [role="button"], [data-cursor="pointer"]';
 
 export function CustomCursor() {
-  // QUE HACE: Consume las coordenadas con los 4 trails
   const {
-    isReady,
     isVisible,
     hasFinePointer,
     shouldReduceMotion,
-    spotlight,
+    x,
+    y,
     trail1,
     trail2,
     trail3,
-    trail4,
   } = useMouseTrail();
-
-  const [isHovering, setIsHovering] = useState(false);
+  const [mode, setMode] = useState<CursorMode>("default");
 
   useEffect(() => {
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // Detección global para toda la web
-      if (
-        target?.closest(
-          'a, button, input, [role="button"], [data-cursor="pointer"]',
-        )
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
+    if (!hasFinePointer || shouldReduceMotion) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+
+      if (target?.closest(NATIVE_CURSOR_SELECTOR)) {
+        setMode("native");
+        return;
       }
+
+      if (target?.closest(POINTER_SELECTOR)) {
+        setMode("pointer");
+        return;
+      }
+
+      setMode("default");
     };
 
-    window.addEventListener("mouseover", handleMouseOver);
-    return () => window.removeEventListener("mouseover", handleMouseOver);
-  }, []);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [hasFinePointer, shouldReduceMotion]);
 
-  if (!hasFinePointer || shouldReduceMotion || !isReady) return null;
+  if (!hasFinePointer || shouldReduceMotion) return null;
 
-  // Morado siempre (default), Azul/Cyan en clicables (hover)
-  const coreVariants = {
-    default: {
-      scale: 1,
-      backgroundColor: "rgba(2, 255, 44, 0.9)",
-      boxShadow: "0 0 15px rgba(120, 0, 255, 1)",
-    },
-    hover: {
-      scale: 2,
-      backgroundColor: "rgba(34, 211, 238, 1)",
-      boxShadow: "0 0 25px rgba(34, 211, 238, 0.8)",
-    },
-  };
+  const isPointer = mode === "pointer";
+  const isHidden = !isVisible || mode === "native";
 
   return (
-    <div
-      className="fixed inset-0 z-[100] pointer-events-none overflow-hidden"
-      style={{ opacity: isVisible ? 1 : 0, transition: "opacity 0.3s ease" }}
-    >
-      {/* Halo principal (Fondo degradado morado y azul) */}
+    <>
       <m.div
-        style={spotlight}
-        animate={{ scale: isHovering ? 1.2 : 1 }}
-        transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="absolute top-0 left-0 -ml-[175px] -mt-[175px] w-[350px] h-[350px] bg-[radial-gradient(circle,rgba(120,0,255,0.35)_30%,rgba(34,211,238,0.15)_30%,transparent_50%)] mix-blend-plus-lighter blur-2xl"
+        aria-hidden="true"
+        style={{ x: trail3.x, y: trail3.y }}
+        animate={{ opacity: isHidden ? 0 : 0.45 }}
+        transition={{ duration: 0.15, ease: "easeOut" }}
+        className="pointer-events-none fixed left-0 top-0 z-[99] -ml-[2px] -mt-[2px] h-[4px] w-[4px] rounded-full bg-blue-500"
       />
-
-      {/* ESTELA 4: El círculo nuevo, el más pequeñito y alejado (Cyan oscuro) */}
-      {trail4 && (
+      <m.div
+        aria-hidden="true"
+        style={{ x: trail2.x, y: trail2.y }}
+        animate={{ opacity: isHidden ? 0 : 0.55 }}
+        transition={{ duration: 0.15, ease: "easeOut" }}
+        className="pointer-events-none fixed left-0 top-0 z-[99] -ml-[3px] -mt-[3px] h-[6px] w-[6px] rounded-full bg-cyan-400"
+      />
+      <m.div
+        aria-hidden="true"
+        style={{ x: trail1.x, y: trail1.y }}
+        animate={{ opacity: isHidden ? 0 : 0.6 }}
+        transition={{ duration: 0.15, ease: "easeOut" }}
+        className="pointer-events-none fixed left-0 top-0 z-[99] -ml-[4px] -mt-[4px] h-[8px] w-[8px] rounded-full bg-purple-400"
+      />
+      <m.div
+        aria-hidden="true"
+        style={{ x, y }}
+        className="pointer-events-none fixed left-0 top-0 z-[100]"
+      >
         <m.div
-          style={trail4}
-          animate={{ scale: isHovering ? 1.2 : 4 }}
-          className="absolute top-0 left-0 -ml-[2px] -mt-[2px] w-1 h-1 bg-cyan-600/40 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.4)]"
+          animate={{
+            scale: isPointer ? 0 : 1,
+            opacity: isHidden || isPointer ? 0 : 1,
+          }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
+          className="absolute -left-[4px] -top-[4px] h-[8px] w-[8px] rounded-full bg-cyan-500 dark:bg-cyan-400"
         />
-      )}
-
-      {/* ESTELA 3: Azul/Cyan medio */}
-      <m.div
-        style={trail3}
-        animate={{ scale: isHovering ? 1.4 : 2 }}
-        className="absolute top-0 left-0 -ml-1 -mt-1 w-2 h-2 bg-cyan-400/50 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.7)]"
-      />
-
-      {/* ESTELA 2: Morado acompañando a la cabeza */}
-      <m.div
-        style={trail2}
-        animate={{
-          scale: isHovering ? 1.5 : 1.5,
-          opacity: isHovering ? 0.9 : 0.7,
-        }}
-        className="absolute top-0 left-0 -ml-[6px] -mt-[6px] w-3 h-3 bg-purple-400/70 rounded-full shadow-[0_0_12px_rgba(168,85,247,0.8)]"
-      />
-
-      {/* NÚCLEO: Cabeza (Morado -> Azul al hacer hover) */}
-      <m.div
-        style={trail1}
-        animate={isHovering ? "hover" : "default"}
-        variants={coreVariants}
-        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="absolute top-0 left-0 -ml-2 -mt-2 w-4 h-4 rounded-full"
-      />
-    </div>
+        <m.div
+          animate={{
+            scale: isPointer ? 1 : 0.5,
+            opacity: isHidden || !isPointer ? 0 : 1,
+          }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
+          className="absolute -left-[16px] -top-[16px] h-[32px] w-[32px] rounded-full border-2 border-cyan-500 bg-transparent dark:border-cyan-400"
+        />
+      </m.div>
+    </>
   );
 }

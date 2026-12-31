@@ -20,7 +20,7 @@ export default async function PublicLayout({
   return (
     <div className="relative isolate min-h-screen pointer-events-none">
       <BackgroundScene />
-      <Navbar isLoggedIn={isLoggedIn} />
+      <Navbar isLoggedIn={isLoggedIn} dictionary={dictionary.nav} />
       <div className="relative z-10 pointer-events-none">{children}</div>
       <div className="pointer-events-auto w-full">
         <Footer dictionary={dictionary.footer} lang={lang} />

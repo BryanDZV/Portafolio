@@ -23,7 +23,7 @@ export function ProjectEditor({ projects, lang }: ProjectEditorProps) {
         {editingId && (
           <Link
             href={`/${lang}/dashboard`}
-            className="text-sm text-muted-foreground hover:text-primary transition-colors"
+            className="rounded-sm text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             + Nuevo Proyecto
           </Link>

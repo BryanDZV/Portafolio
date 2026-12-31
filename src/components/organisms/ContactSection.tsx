@@ -51,7 +51,7 @@ export default function ContactSection({
             <a
               href={`mailto:${data.email}`}
               aria-label={data.emailLabel}
-              className="group inline-flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 px-6 py-4 text-base font-medium text-primary transition-all hover:bg-primary/20 hover:scale-[1.02]"
+              className="group inline-flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 px-6 py-4 text-base font-medium text-primary transition-all duration-200 hover:bg-primary/20 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Mail className="w-5 h-5" />
               {data.email}
@@ -82,7 +82,7 @@ export default function ContactSection({
           <Link
             href={homeHref}
             aria-label={data.backLink}
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            className="group inline-flex items-center gap-2 rounded-md border border-transparent px-2 py-1 text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             {data.backLink}

@@ -140,6 +140,27 @@
     html.custom-cursor-enabled *::after {
       cursor: none !important;
     }
+
+    html.custom-cursor-enabled input:not([type="file"]),
+    html.custom-cursor-enabled textarea,
+    html.custom-cursor-enabled [contenteditable="true"] {
+      cursor: text !important;
+    }
+
+    html.custom-cursor-enabled input[type="file"],
+    html.custom-cursor-enabled select {
+      cursor: pointer !important;
+    }
+  }
+
+  a,
+  button,
+  [role="button"] {
+    transition-property:
+      color, background-color, border-color, text-decoration-color, opacity,
+      box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
   }
 
   body {
