@@ -184,11 +184,12 @@ El formulario del frontend usa nombres visuales como `imageFile`, `techStack`, `
 
 ### Requisitos
 
+- Git.
 - Node.js `24.8.0`, indicado en `.nvmrc`.
-- npm.
-- Una instancia del backend Spring Boot ejecutándose y accesible.
+- npm (viene con Node.js).
+- El [backend Spring Boot](https://github.com/BryanDZV/portafolioBackend) arrancado en local. Los pasos están en su README.
 
-### Pasos
+### Preparar un PC nuevo (solo la primera vez)
 
 1. Clona el repositorio:
 
@@ -197,36 +198,61 @@ El formulario del frontend usa nombres visuales como `imageFile`, `techStack`, `
    cd Portafolio
    ```
 
-2. Instala las dependencias:
+2. Instala las dependencias. `node_modules` no se sube a GitHub, por eso hay que hacerlo en cada PC:
 
    ```bash
    npm install
    ```
 
-3. Crea `.env.local` en la raíz. Este archivo está ignorado por Git y no debe publicarse:
+3. Crea `.env.local` a partir de la plantilla. Este archivo está ignorado por Git, así que no viaja con el clone:
 
-   ```env
-   NEXT_PUBLIC_API_URL="http://localhost:8080/api"
-   NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+   ```bash
+   cp .env.example .env.local
    ```
 
-   `NEXT_PUBLIC_API_URL` es necesaria para hablar con Spring Boot.
+   Para trabajar en local no hay que cambiar nada: la plantilla ya trae los valores correctos.
 
-   `NEXT_PUBLIC_SITE_URL` se utiliza para construir URLs absolutas de Open Graph. En producción debe contener el dominio público:
-
-   ```env
-   NEXT_PUBLIC_SITE_URL="https://portafolio.bryanzavala.com"
-   ```
-
-4. Arranca Next.js:
+4. Arranca primero el backend y después Next.js:
 
    ```bash
    npm run dev
    ```
 
-5. Abre [http://localhost:3000/es](http://localhost:3000/es).
+5. Abre [http://localhost:3000/es](http://localhost:3000/es). Deben verse los proyectos de ejemplo del backend. La primera carga puede tardar un poco.
 
 Si el backend no está encendido, la interfaz pública muestra un estado vacío en la sección de proyectos y registra el error en el servidor. El login y las operaciones del panel sí necesitan que Spring Boot esté disponible.
+
+### El día a día
+
+1. En la carpeta del backend: `docker compose up -d` y arrancar Spring Boot con el perfil `dev`.
+2. En la carpeta del frontend: `git pull` y `npm run dev`. Si `package.json` ha cambiado, `npm install` antes.
+
+### Variables de entorno
+
+- `NEXT_PUBLIC_API_URL`: dónde está el backend. Decide qué datos se ven.
+- `NEXT_PUBLIC_SITE_URL`: dónde está este frontend. Se utiliza para construir las URLs absolutas de Open Graph. Va sin `/es` al final.
+
+| Variable               | En local                    | En producción                        |
+| ---------------------- | --------------------------- | ------------------------------------ |
+| `NEXT_PUBLIC_API_URL`  | `http://localhost:8080/api` | URL del backend en Render + `/api`   |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000`     | `https://portafolio.bryanzavala.com` |
+
+Los valores de producción se configuran en el panel del servicio donde está desplegada la web, no en `.env.local`. Al hacer `git push` no hay que cambiar nada. Si se modifica una variable en ese panel, hay que volver a desplegar.
+
+### Trabajar solo en el frontend, sin backend local
+
+Para cambios visuales se puede usar el backend de producción. En `.env.local` se cambia solo `NEXT_PUBLIC_API_URL` por la URL de Render terminada en `/api`, y se reinicia `npm run dev`.
+
+> **Cuidado:** son los datos reales. Lo que se cree, edite o borre desde el panel cambia la web publicada.
+
+### Si algo falla
+
+| Qué pasa                                | Qué hacer                                                                                                                             |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| La web se abre, pero sin proyectos      | Abre `http://localhost:8080/api/projects`. Si devuelve `[]` o no carga, el problema está en el backend: revisa su README.             |
+| El backend devuelve proyectos y aquí no | Next.js guarda la respuesta 5 minutos. Para no esperar, para el servidor, borra la carpeta `.next` y vuelve a ejecutar `npm run dev`. |
+| He cambiado `.env.local` y no se nota   | Para el servidor con `Ctrl + C` y vuelve a arrancarlo.                                                                                |
+| Aparece `Slow filesystem detected`      | Es un aviso, no un error: el disco va lento. Funciona igual, pero más despacio.                                                       |
 
 ## Scripts disponibles
 
