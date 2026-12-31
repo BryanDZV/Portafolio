@@ -237,9 +237,13 @@ npm run start        # Arranca la compilación de producción
 npm run lint         # Ejecuta ESLint
 npm test             # Ejecuta las pruebas de Jest
 npm run test:watch   # Ejecuta Jest observando cambios
+npm run format       # Formatea todos los archivos compatibles
+npm run format:check # Comprueba el formato sin modificar archivos
 npm run lhci:autorun # Ejecuta Lighthouse CI
 npm run ci:local     # Lint + formato + TypeScript + build
 ```
+
+Al hacer un commit, Husky ejecuta Prettier automáticamente sobre los archivos preparados para ese commit.
 
 El comando más útil antes de subir cambios es:
 
@@ -247,7 +251,7 @@ El comando más útil antes de subir cambios es:
 npm run ci:local
 ```
 
-El pipeline de GitHub añade además pruebas, Gitleaks y Lighthouse CI. Se ejecuta en pushes a `main` y en pull requests hacia `main`.
+El pipeline de GitHub añade además pruebas, Gitleaks y Lighthouse CI. Se ejecuta en pushes a cualquier rama y en pull requests hacia `main`.
 
 ## Pruebas actuales
 

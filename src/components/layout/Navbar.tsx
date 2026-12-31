@@ -201,7 +201,9 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
         {navItems.map((item, index) => (
           <div key={item.href} className="flex items-center gap-6">
             {index > 0 && <div className="w-px h-4 bg-border"></div>}
-            <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
+            <m.div
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+            >
               {/* QUE HACE: Actualizamos los hrefs para respetar el idioma en las anclas */}
               <Link
                 href={item.href}

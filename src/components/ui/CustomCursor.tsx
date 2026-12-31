@@ -8,8 +8,7 @@ type CursorMode = "default" | "pointer" | "native";
 
 const NATIVE_CURSOR_SELECTOR =
   'input, textarea, select, [contenteditable="true"]';
-const POINTER_SELECTOR =
-  'a, button, [role="button"], [data-cursor="pointer"]';
+const POINTER_SELECTOR = 'a, button, [role="button"], [data-cursor="pointer"]';
 
 export function CustomCursor() {
   const {
