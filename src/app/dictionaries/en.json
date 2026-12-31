@@ -100,8 +100,8 @@
     ]
   },
   "projects": {
-    "title1": "Projects",
-    "title2": "2026.",
+    "title1": "Projects.",
+    "title2": "",
     "subtitle": "Swipe to discover the future of development.",
     "frontend": "Frontend",
     "backend": "Backend",
