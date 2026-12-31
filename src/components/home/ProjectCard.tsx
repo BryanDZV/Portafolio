@@ -25,6 +25,7 @@ export interface ProjectCardLabels {
 
 type ProjectCardProps = {
   title: string;
+  description?: string;
   imageUrl?: string;
   techStack?: string[];
   liveUrl?: string | null;
@@ -71,6 +72,7 @@ const CARD_MORE_LINK_CLASS =
 
 export function ProjectCard({
   title,
+  description,
   imageUrl,
   techStack = [],
   liveUrl,
@@ -128,6 +130,12 @@ export function ProjectCard({
             </div>
           )}
         </m.div>
+
+        {description ? (
+          <p className="mt-4 line-clamp-2 text-sm text-muted-foreground">
+            {description}
+          </p>
+        ) : null}
 
         <div
           style={{ transform: "translateZ(60px)" }}

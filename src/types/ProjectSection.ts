@@ -14,4 +14,6 @@ export interface ProjectsDictionary {
   viewDemo: string;
   noImage: string;
   more: string;
+  featuredTitle: string;
+  viewAll: string;
 }
