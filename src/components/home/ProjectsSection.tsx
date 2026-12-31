@@ -24,7 +24,7 @@ const SECTION_HEADER_CLASS =
   "mb-5 md:mb-6 flex items-end justify-between gap-4 border-b border-primary/20 pb-3 md:pb-4";
 
 const SECTION_GRID_CLASS =
-  "grid grid-cols-1 gap-20 md:grid-cols-2 xl:grid-cols-3";
+  "grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3";
 
 function SectionEmptyState({ message }: { message: string }) {
   return (
@@ -130,7 +130,7 @@ export function ProjectsSection({
           className="absolute top-0 left-0 right-0 h-0.5 bg-primary origin-left z-100 pointer-events-none"
         />
 
-        <div className="w-full px-[10vw] shrink-0 z-20 mb-2 md:mb-4 mt-2 md:mt-0">
+        <div className="w-full px-6 md:px-[10vw] shrink-0 z-20 mb-2 md:mb-4 mt-2 md:mt-0">
           <AnimatedSplitTitle
             as="h2"
             line1={dictionary.title1}
@@ -155,7 +155,7 @@ export function ProjectsSection({
             <SectionEmptyState message="Esperando datos..." />
           ) : (
             <>
-              <div className="pointer-events-auto mb-8 flex justify-end px-[10vw]">
+              <div className="pointer-events-auto mb-8 flex justify-end px-6 md:px-[10vw]">
                 <button
                   type="button"
                   onClick={() => setFullStackFirst((current) => !current)}
@@ -170,7 +170,10 @@ export function ProjectsSection({
                 const sectionProjects = groupedProjects[section.key];
 
                 return (
-                  <section key={section.key} className="pointer-events-auto">
+                  <section
+                    key={section.key}
+                    className="pointer-events-auto px-6 pb-16 md:px-[10vw] md:pb-24"
+                  >
                     <div className={SECTION_HEADER_CLASS}>
                       <div>
                         <h3 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight text-foreground drop-shadow-[0_8px_22px_rgba(0,0,0,0.28)] uppercase">
