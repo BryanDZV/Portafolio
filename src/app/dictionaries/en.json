@@ -124,12 +124,27 @@
     "notFoundTitle": "Project not found",
     "notFoundDescription": "The project you are looking for does not exist or is no longer available."
   },
+  "nav": {
+    "projects": "Projects",
+    "about": "About me",
+    "contact": "Contact",
+    "login": "Log in",
+    "dashboard": "Panel",
+    "aria": {
+      "about": "Go to the About me section",
+      "projects": "Go to the projects section",
+      "contact": "Go to the contact page",
+      "login": "Go to login",
+      "dashboard": "Go to the admin dashboard",
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode"
+    }
+  },
   "footer": {
     "tagline": "Designing and building digital systems. Transforming coffee and logic into immersive experiences.",
     "navigation_title": "Navigation",
-    "nav_home": "Home",
     "nav_projects": "Projects",
-    "nav_about": "About Me",
+    "nav_about": "About me",
     "nav_contact": "Contact",
     "back_to_top": "Back to top",
     "copyright_rights": "All rights reserved.",

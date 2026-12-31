@@ -16,11 +16,29 @@ import { useEffect, useState } from "react";
 import { useThemeStore } from "@/store/useThemeStore";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
-interface NavbarProps {
-  isLoggedIn?: boolean;
+interface NavbarDictionary {
+  projects: string;
+  about: string;
+  contact: string;
+  login: string;
+  dashboard: string;
+  aria: {
+    about: string;
+    projects: string;
+    contact: string;
+    login: string;
+    dashboard: string;
+    switchToLight: string;
+    switchToDark: string;
+  };
 }
 
-export function Navbar({ isLoggedIn = false }: NavbarProps) {
+interface NavbarProps {
+  isLoggedIn?: boolean;
+  dictionary: NavbarDictionary;
+}
+
+export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
   const { isDark, toggleTheme } = useThemeStore();
   const shouldReduceMotion = useReducedMotion() ?? false;
   const [isMounted, setIsMounted] = useState(false);
@@ -83,12 +101,12 @@ export function Navbar({ isLoggedIn = false }: NavbarProps) {
         <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
           {/* QUE HACE: Actualizamos los hrefs para respetar el idioma en las anclas */}
           <Link
-            href={`/${currentLang}/about`}
-            aria-label="Ir a sección Sobre Mí"
+            href={`/${currentLang}/#proyectos`}
+            aria-label={dictionary.aria.projects}
             className="flex items-center gap-2 text-base font-medium text-muted-foreground hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
-            <User className="w-4 h-4" />{" "}
-            <span className="hidden md:inline">About</span>
+            <Briefcase className="w-4 h-4" />{" "}
+            <span className="hidden md:inline">{dictionary.projects}</span>
           </Link>
         </m.div>
 
@@ -96,12 +114,12 @@ export function Navbar({ isLoggedIn = false }: NavbarProps) {
 
         <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
           <Link
-            href={`/${currentLang}/#proyectos`}
-            aria-label="Ir a sección de proyectos"
+            href={`/${currentLang}/about`}
+            aria-label={dictionary.aria.about}
             className="flex items-center gap-2 text-base font-medium text-muted-foreground hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
-            <Briefcase className="w-4 h-4" />{" "}
-            <span className="hidden md:inline">Projects</span>
+            <User className="w-4 h-4" />{" "}
+            <span className="hidden md:inline">{dictionary.about}</span>
           </Link>
         </m.div>
 
@@ -110,51 +128,39 @@ export function Navbar({ isLoggedIn = false }: NavbarProps) {
         <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
           <Link
             href={`/${currentLang}/contacto`}
-            aria-label="Ir a página de contacto"
+            aria-label={dictionary.aria.contact}
             className="flex items-center gap-2 text-base font-medium text-muted-foreground hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
             <Mail className="w-4 h-4" />{" "}
-            <span className="hidden md:inline">Contact</span>
+            <span className="hidden md:inline">{dictionary.contact}</span>
           </Link>
         </m.div>
 
         <div className="w-px h-4 bg-border hidden md:block"></div>
 
         {!isLoggedIn ? (
-          <>
-            <div className="w-px h-4 bg-border hidden md:block"></div>
-            <m.div
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+          <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
+            <Link
+              href={`/${currentLang}/login`}
+              aria-label={dictionary.aria.login}
+              className="flex items-center gap-2 text-base font-medium text-primary hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
             >
-              <Link
-                href={`/${currentLang}/login`}
-                aria-label="Ir al login"
-                className="flex items-center gap-2 text-base font-medium text-primary hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-              >
-                <LogIn className="w-4 h-4" />
-                <span className="hidden md:inline">Login</span>
-              </Link>
-            </m.div>
-          </>
-        ) : null}
-
-        {isLoggedIn ? (
-          <>
-            <div className="w-px h-4 bg-border hidden md:block"></div>
-            <m.div
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+              <LogIn className="w-4 h-4" />
+              <span className="hidden md:inline">{dictionary.login}</span>
+            </Link>
+          </m.div>
+        ) : (
+          <m.div whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}>
+            <Link
+              href={`/${currentLang}/dashboard`}
+              aria-label={dictionary.aria.dashboard}
+              className="flex items-center gap-2 text-base font-medium text-primary hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
             >
-              <Link
-                href={`/${currentLang}/dashboard`}
-                aria-label="Ir al panel de administración"
-                className="flex items-center gap-2 text-base font-medium text-primary hover:text-foreground transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                <span className="hidden md:inline">Panel</span>
-              </Link>
-            </m.div>
-          </>
-        ) : null}
+              <LayoutDashboard className="w-4 h-4" />
+              <span className="hidden md:inline">{dictionary.dashboard}</span>
+            </Link>
+          </m.div>
+        )}
 
         <div className="w-px h-4 bg-border hidden md:block"></div>
 
@@ -165,7 +171,9 @@ export function Navbar({ isLoggedIn = false }: NavbarProps) {
         <m.button
           type="button"
           onClick={toggleTheme}
-          aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          aria-label={
+            isDark ? dictionary.aria.switchToLight : dictionary.aria.switchToDark
+          }
           whileHover={
             shouldReduceMotion ? undefined : { scale: 1.09, rotate: 8 }
           }

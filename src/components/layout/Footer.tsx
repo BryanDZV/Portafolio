@@ -8,7 +8,6 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 interface FooterDictionary {
   tagline: string;
   navigation_title: string;
-  nav_home: string;
   nav_projects: string;
   nav_about: string;
   nav_contact: string;
@@ -87,12 +86,6 @@ export function Footer({
             <nav className="flex flex-col space-y-2 text-center">
               {/* QUE HACE: Rutas numéricas con idioma dinámico */}
               {/* POR QUE SE ELIGIO: Garantiza que la navegación funcione desde cualquier página preservando el idioma actual (ej: desde /es/contacto → /es/#hero) */}
-              <Link
-                href={`/${lang}/#hero`}
-                className="text-muted-foreground hover:text-foreground text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
-              >
-                {dictionary.nav_home}
-              </Link>
               <Link
                 href={`/${lang}/#proyectos`}
                 className="text-muted-foreground hover:text-foreground text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
