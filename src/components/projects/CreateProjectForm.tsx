@@ -162,7 +162,7 @@ export function CreateProjectForm({
             <button
               type="button"
               onClick={onCancelEdit}
-              className="text-sm text-destructive hover:underline"
+              className="rounded-md px-2 py-1 text-sm text-destructive transition-colors duration-200 hover:bg-destructive/10 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Cancelar Edición
             </button>
@@ -204,7 +204,7 @@ export function CreateProjectForm({
             onChange={(e) =>
               updateField("category", e.target.value as CategoryValue)
             }
-            className="w-full p-2 border border-input rounded-md bg-background"
+            className="w-full p-2 border border-input rounded-md bg-background outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <option value="FRONTEND">Frontend</option>
             <option value="BACKEND">Backend</option>
