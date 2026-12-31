@@ -182,7 +182,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
     >
       <m.div
         variants={navItemVariants}
-        className="relative z-50 pointer-events-auto outline-none rounded-sm"
+        className="relative z-50 pointer-events-auto rounded-full border border-border bg-background/70 px-5 py-2 outline-none backdrop-blur-md"
       >
         {/* QUE HACE: El link ahora apunta dinámicamente a la raíz del idioma actual */}
         <Link
