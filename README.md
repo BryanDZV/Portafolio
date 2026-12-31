@@ -1,5 +1,11 @@
 # Portafolio personal
 
+[![CI](https://github.com/BryanDZV/Portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/BryanDZV/Portafolio/actions/workflows/ci.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black)
+![React 19](https://img.shields.io/badge/React-19-149ECA)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4)
+
 Portafolio web de Bryan Zavala, desarrollado como una aplicación real para mostrar mis proyectos y practicar cómo se conectan una interfaz moderna, una API propia, autenticación y un backend externo.
 
 El proyecto tiene dos objetivos:
@@ -13,6 +19,24 @@ El proyecto tiene dos objetivos:
 
 - Web pública: [portafolio.bryanzavala.com](https://portafolio.bryanzavala.com/es)
 - Idiomas disponibles: español (`/es`) e inglés (`/en`)
+- Código del backend: [BryanDZV/portafolioBackend](https://github.com/BryanDZV/portafolioBackend)
+
+## Índice
+
+- [Demo](#demo)
+- [Qué hace la aplicación](#qué-hace-la-aplicación)
+- [Arquitectura general](#arquitectura-general)
+- [Stack tecnológico](#stack-tecnológico)
+- [Estructura principal](#estructura-principal)
+- [Rutas principales](#rutas-principales)
+- [Contrato esperado del backend](#contrato-esperado-del-backend)
+- [Instalación local](#instalación-local)
+- [Scripts disponibles](#scripts-disponibles)
+- [Pruebas actuales](#pruebas-actuales)
+- [Decisiones que estoy practicando](#decisiones-que-estoy-practicando)
+- [Áreas de mejora](#áreas-de-mejora)
+- [Objetivo profesional](#objetivo-profesional)
+- [Licencia](#licencia)
 
 ## Qué hace la aplicación
 
@@ -20,8 +44,9 @@ El proyecto tiene dos objetivos:
 
 - Hero inicial con presentación, llamada a la sección de proyectos y enlaces sociales.
 - Carrusel de tecnologías.
-- Proyectos cargados desde el backend y agrupados en Frontend, Backend y Full Stack.
-- Botón para mostrar primero la categoría Full Stack.
+- Proyectos destacados en la portada, cargados desde el backend.
+- Página de proyectos con todos los trabajos agrupados en Frontend, Backend y Full Stack, y un botón para mostrar primero la categoría Full Stack.
+- Página de detalle para cada proyecto.
 - Página "Sobre mí" con experiencia, habilidades y stack tecnológico.
 - Página de contacto con email, ubicación y redes sociales.
 - Cambio de idioma entre español e inglés.
@@ -65,10 +90,28 @@ flowchart LR
 2. La API Route llama a `getProjects`.
 3. `getProjects` hace una petición `GET` al endpoint `/projects` del backend Spring Boot.
 4. Next.js devuelve los proyectos al navegador.
-5. La interfaz agrupa cada proyecto según su categoría.
+5. La portada muestra los destacados y la página de proyectos los agrupa todos por categoría.
 6. Si un proyecto antiguo no tiene categoría, se intenta deducir por sus tecnologías.
 
 La consulta del servidor utiliza una revalidación de 300 segundos. La API también comunica una caché de 5 minutos y permite servir contenido antiguo durante otros 10 minutos mientras se actualiza.
+
+```mermaid
+sequenceDiagram
+    participant N as Navegador
+    participant X as Next.js
+    participant S as Spring Boot
+    N->>X: GET /api/projects
+    alt Hay una copia de menos de 5 minutos
+        X-->>N: Proyectos desde la caché
+    else No hay copia reciente
+        X->>S: GET /projects
+        S-->>X: Lista de proyectos
+        X->>X: Guarda la copia en caché
+        X-->>N: Proyectos
+    end
+```
+
+> El esquema está simplificado: cuando la copia caduca, Next.js puede servirla una vez más mientras pide la nueva.
 
 ### Flujo de administración
 
@@ -80,6 +123,30 @@ La consulta del servidor utiliza una revalidación de 300 segundos. La API tambi
 6. Después de una mutación, Next.js invalida las rutas y etiquetas de caché relacionadas con proyectos.
 
 La validación definitiva de permisos debe hacerla el backend Spring Boot. El frontend comprueba que existe la cookie para proteger sus rutas y después envía el token al backend.
+
+```mermaid
+sequenceDiagram
+    actor A as Administrador
+    participant X as Next.js
+    participant S as Spring Boot
+    A->>X: Email y contraseña
+    X->>S: POST /auth/login
+    alt Credenciales correctas
+        S-->>X: Token JWT
+        X-->>A: Cookie httpOnly y paso al dashboard
+        A->>X: Crea, edita o borra un proyecto
+        X->>X: Lee el token de la cookie
+        X->>S: Petición con Bearer token
+        S-->>X: Cambio guardado
+        X->>X: Invalida la caché de proyectos
+        X-->>A: Panel actualizado
+    else Credenciales incorrectas
+        S-->>X: 401
+        X-->>A: Vuelve al login con un aviso
+    end
+```
+
+El navegador no habla directamente con Spring Boot, y el JavaScript de la página no puede leer el token porque la cookie es `httpOnly`.
 
 ## Stack tecnológico
 
@@ -120,19 +187,19 @@ Este repositorio no contiene Supabase, Drizzle ni una base de datos propia. Los 
 .
 ├── public/
 │   ├── avatar-og.png          # Imagen para LinkedIn/Open Graph
-│   ├── avatar.webm            # Avatar animado del hero
+│   ├── images/                # Foto del hero
 │   └── documents/             # Documentos públicos, como el CV
 ├── src/
 │   ├── app/
 │   │   ├── [lang]/
-│   │   │   ├── (public)/      # Inicio, Sobre mí y Contacto
+│   │   │   ├── (public)/      # Inicio, Proyectos, Sobre mí y Contacto
 │   │   │   └── (admin)/       # Login y dashboard
 │   │   ├── api/projects/      # API Route pública para proyectos
 │   │   └── dictionaries/      # Traducciones es/en
 │   ├── components/
-│   │   ├── home/              # Hero, tarjetas y sección de proyectos
+│   │   ├── home/              # Hero, destacados, tarjetas y sección de proyectos
 │   │   ├── layout/            # Navbar y Footer
-│   │   ├── organisms/         # Bloques grandes de About y Contacto
+│   │   ├── organisms/         # Bloques grandes: Sobre mí, Contacto y detalle de proyecto
 │   │   ├── projects/          # Formulario y editor del panel
 │   │   └── ui/                # Componentes reutilizables
 │   ├── hooks/                 # Lógica reutilizable, como el cursor
@@ -151,20 +218,31 @@ Este repositorio no contiene Supabase, Drizzle ni una base de datos propia. Los 
 
 ## Rutas principales
 
-| Ruta            | Uso                                           |
-| --------------- | --------------------------------------------- |
-| `/`             | Redirige al idioma detectado por el navegador |
-| `/es`           | Inicio en español                             |
-| `/en`           | Inicio en inglés                              |
-| `/es/about`     | Página Sobre mí en español                    |
-| `/en/about`     | Página Sobre mí en inglés                     |
-| `/es/contacto`  | Página de contacto en español                 |
-| `/en/contacto`  | Página de contacto en inglés                  |
-| `/es/login`     | Login de administración                       |
-| `/es/dashboard` | Gestión privada de proyectos                  |
-| `/api/projects` | Lectura de proyectos para la web pública      |
+| Ruta                 | Uso                                                             |
+| -------------------- | --------------------------------------------------------------- |
+| `/`                  | Redirige al idioma detectado por el navegador                   |
+| `/es`                | Inicio en español                                               |
+| `/en`                | Inicio en inglés                                                |
+| `/es/proyectos`      | Todos los proyectos, agrupados por categoría (también en `/en`) |
+| `/es/proyectos/[id]` | Detalle de un proyecto (también en `/en`)                       |
+| `/es/about`          | Página Sobre mí en español                                      |
+| `/en/about`          | Página Sobre mí en inglés                                       |
+| `/es/contacto`       | Página de contacto en español                                   |
+| `/en/contacto`       | Página de contacto en inglés                                    |
+| `/es/login`          | Login de administración                                         |
+| `/es/dashboard`      | Gestión privada de proyectos                                    |
+| `/api/projects`      | Lectura de proyectos para la web pública                        |
 
 El archivo `src/proxy.ts` detecta el idioma preferido del navegador y redirige las rutas que no tienen idioma a `/es` o `/en`.
+
+```mermaid
+flowchart TD
+    U[Visita una URL] --> I{¿Lleva idioma?}
+    I -->|Sí, /es o /en| P[Muestra la página]
+    I -->|No| L[Mira el idioma del navegador]
+    L -->|Inglés| E[Redirige a /en]
+    L -->|Español u otro| S[Redirige a /es]
+```
 
 ## Contrato esperado del backend
 
@@ -278,6 +356,18 @@ npm run ci:local
 ```
 
 El pipeline de GitHub añade además pruebas, Gitleaks y Lighthouse CI. Se ejecuta en pushes a cualquier rama y en pull requests hacia `main`.
+
+```mermaid
+flowchart LR
+    A[git push] --> B[Instala<br/>dependencias]
+    B --> C[Formato<br/>y tipos]
+    C --> D[Gitleaks<br/>busca secretos]
+    D --> E[ESLint<br/>y pruebas]
+    E --> G[Build de<br/>producción]
+    G --> H[Lighthouse<br/>CI]
+```
+
+Si un paso falla, los siguientes no se ejecutan y el commit queda marcado en rojo.
 
 ## Pruebas actuales
 
