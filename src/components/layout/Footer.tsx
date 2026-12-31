@@ -67,7 +67,7 @@ export function Footer({
           >
             <Link
               href={`/${lang}`}
-              className="text-2xl font-black tracking-tighter text-foreground hover:text-primary transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              className="rounded-md text-2xl font-black tracking-tighter text-foreground outline-none transition-colors duration-200 hover:text-primary hover:underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-primary"
             >
               ZAVALA<span className="text-primary">.</span>
             </Link>
@@ -88,19 +88,19 @@ export function Footer({
               {/* POR QUE SE ELIGIO: Garantiza que la navegación funcione desde cualquier página preservando el idioma actual (ej: desde /es/contacto → /es/#hero) */}
               <Link
                 href={`/${lang}/#proyectos`}
-                className="text-muted-foreground hover:text-foreground text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                className="rounded-md border border-transparent px-2 py-1 text-base text-muted-foreground outline-none transition-all duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {dictionary.nav_projects}
               </Link>
               <Link
                 href={`/${lang}/#about`}
-                className="text-muted-foreground hover:text-foreground text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                className="rounded-md border border-transparent px-2 py-1 text-base text-muted-foreground outline-none transition-all duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {dictionary.nav_about}
               </Link>
               <Link
                 href={`/${lang}/contacto`}
-                className="text-muted-foreground hover:text-foreground text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                className="rounded-md border border-transparent px-2 py-1 text-base text-muted-foreground outline-none transition-all duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {dictionary.nav_contact}
               </Link>
@@ -118,7 +118,7 @@ export function Footer({
               whileHover={shouldReduceMotion ? undefined : { y: -5 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
               onClick={scrollToTop}
-              className="flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 text-primary rounded-full text-sm font-mono hover:bg-primary/20 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 text-primary rounded-full text-sm font-mono hover:border-primary hover:bg-primary/25 active:bg-primary/30 dark:hover:bg-primary/30 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <ArrowUp size={16} /> {dictionary.back_to_top}
             </m.button>

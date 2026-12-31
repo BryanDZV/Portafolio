@@ -32,7 +32,7 @@ export function SocialLinks({
         rel="noopener noreferrer"
         aria-label={githubAriaLabel}
         className={cn(
-          "hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm",
+          "inline-flex items-center justify-center rounded-md p-1 hover:bg-primary/20 hover:text-primary active:bg-primary/30 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           iconLinkClassName,
         )}
       >
@@ -44,7 +44,7 @@ export function SocialLinks({
         rel="noopener noreferrer"
         aria-label={linkedinAriaLabel}
         className={cn(
-          "hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm",
+          "inline-flex items-center justify-center rounded-md p-1 hover:bg-primary/20 hover:text-primary active:bg-primary/30 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           iconLinkClassName,
         )}
       >

@@ -56,7 +56,7 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
           <a href="#proyectos">
             <Button
               size="lg"
-              className="h-14 px-10 rounded-2xl bg-primary text-white shadow-xl border-none transition-colors duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="h-14 px-10 rounded-2xl bg-primary text-white shadow-xl border-none transition-all duration-200 hover:bg-primary/85 hover:shadow-primary/30 hover:shadow-2xl active:bg-primary/75 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Terminal className="mr-3 h-5 w-5" /> {dictionary.cta_button}
             </Button>

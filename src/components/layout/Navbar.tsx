@@ -45,13 +45,13 @@ interface NavbarProps {
 }
 
 const DESKTOP_LINK_CLASS =
-  "flex items-center gap-2 rounded-md px-1.5 py-1 text-base font-medium text-muted-foreground outline-none transition-colors duration-200 hover:bg-primary/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary";
+  "flex items-center gap-2 rounded-lg border border-transparent px-2.5 py-1.5 text-base font-medium text-muted-foreground outline-none transition-all duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary active:bg-primary/25 dark:hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary";
 
 const MOBILE_LINK_CLASS =
-  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground outline-none transition-colors duration-200 hover:bg-primary/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary";
+  "flex w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-base font-medium text-muted-foreground outline-none transition-all duration-200 hover:border-primary/50 hover:bg-primary/15 hover:text-primary active:bg-primary/25 dark:hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary";
 
 const THEME_BUTTON_CLASS =
-  "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/10 text-foreground outline-none transition-colors duration-200 hover:bg-primary/20 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary";
+  "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/10 text-foreground outline-none transition-all duration-200 hover:border-primary hover:bg-primary/20 hover:text-primary active:bg-primary/30 dark:hover:bg-primary/30 focus-visible:ring-2 focus-visible:ring-primary";
 
 export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
   const { isDark, toggleTheme } = useThemeStore();
@@ -221,7 +221,10 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
           <Link
             href={authItem.href}
             aria-label={authItem.ariaLabel}
-            className={cn(DESKTOP_LINK_CLASS, "text-primary")}
+            className={cn(
+              DESKTOP_LINK_CLASS,
+              "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
+            )}
           >
             <authItem.Icon className="w-4 h-4" />
             <span>{authItem.label}</span>
@@ -242,7 +245,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
             shouldReduceMotion ? undefined : { scale: 1.09, rotate: 8 }
           }
           whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
-          className="flex items-center justify-center w-9 h-9 rounded-full bg-foreground/10 hover:bg-primary/20 hover:text-primary border border-border outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex items-center justify-center w-9 h-9 rounded-full bg-foreground/10 hover:bg-primary/20 hover:text-primary hover:border-primary active:bg-primary/30 dark:hover:bg-primary/30 border border-border outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary"
         >
           {!isMounted ? (
             <div className="w-4 h-4 opacity-0" />
@@ -269,7 +272,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground outline-none backdrop-blur-md transition-colors duration-200 hover:bg-primary/20 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground outline-none backdrop-blur-md transition-all duration-200 hover:border-primary hover:bg-primary/20 hover:text-primary active:bg-primary/30 dark:hover:bg-primary/30 focus-visible:ring-2 focus-visible:ring-primary"
         >
           {isMenuOpen ? (
             <X className="h-5 w-5" />
@@ -331,7 +334,10 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
                   href={authItem.href}
                   aria-label={authItem.ariaLabel}
                   onClick={closeMenu}
-                  className={cn(MOBILE_LINK_CLASS, "text-primary")}
+                  className={cn(
+                    MOBILE_LINK_CLASS,
+                    "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
+                  )}
                 >
                   <authItem.Icon className="h-4 w-4" />
                   <span>{authItem.label}</span>
