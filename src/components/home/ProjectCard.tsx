@@ -48,7 +48,7 @@ const CARD_TITLE_ICON_CLASS = "h-5 w-5 text-primary md:h-6 md:w-6";
 const CARD_IMAGE_CLASS =
   "relative mt-4 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl sm:aspect-[16/9] md:mt-5";
 
-const CARD_BADGES_CLASS = "mt-4 flex shrink-0 flex-wrap gap-2";
+const CARD_BADGES_CLASS = "mt-4 mb-4 flex shrink-0 flex-wrap gap-2";
 
 const CARD_BADGE_CLASS =
   "inline-flex items-center gap-1 rounded-md border border-primary/20 bg-primary/10 px-2 py-1 text-[10px] font-bold font-mono text-primary shadow-sm dark:border-white/10 dark:bg-black/40 dark:text-white sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px]";
@@ -56,7 +56,7 @@ const CARD_BADGE_CLASS =
 const CARD_BADGE_ICON_CLASS = "h-3 w-3 sm:h-4.5 sm:w-5.5";
 
 const CARD_ACTIONS_CLASS =
-  "mt-4 flex shrink-0 items-center justify-between border-t border-border pt-4";
+  "mt-auto flex shrink-0 items-center justify-between border-t border-border pt-4";
 
 const CARD_LINK_CLASS =
   "group flex items-center gap-2 rounded-sm text-sm font-mono text-black underline decoration-transparent underline-offset-4 transition-all duration-200 hover:text-cyan-500 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-white dark:hover:text-cyan-400 md:gap-2.5 md:text-base";
