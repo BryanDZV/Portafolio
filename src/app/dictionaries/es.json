@@ -9,11 +9,11 @@
   "about": {
     "title": "Sobre Mí",
     "motto": "Cada error es un paso más cerca de la solución. Si no hay errores, no hay aprendizaje.",
-    "headline": "Desarrollador Web en Madrid, España.",
+    "headline": "Desarrollador Full Stack en Madrid, España.",
     "biographyTitle": "Hola, soy Bryan Zavala",
     "biography": [
-      "Desarrollador Web Junior. Durante mi formación he aprendido a construir aplicaciones web desde cero utilizando tecnologías modernas.",
-      "Soy consciente de que estoy al principio de mi carrera y que me queda mucho por aprender, pero me gusta buscar soluciones."
+      "Desarrollador Full Stack titulado en DAW, con prácticas en Globant, donde trabajé con Next.js, React Query y autenticación por roles.",
+      "Ahora construyo APIs con Java y Spring Boot y las conecto con interfaces en React. Busco mi primer puesto como desarrollador en un equipo donde aportar y seguir creciendo."
     ],
     "techStackTitle": "Core Stack Tecnológico",
     "mainStack": [
@@ -69,32 +69,33 @@
     "coreSkillsTitle": "Habilidades Blandas",
     "coreSkills": [
       "Aprendizaje Continuo",
-      "Arquitectura Limpia",
       "Resolución de Problemas",
       "Trabajo en Equipo",
       "Adaptabilidad",
-      "Creatividad",
-      "Gestión del Tiempo",
-      "Empatía",
-      "Colaboración",
-      "Resiliencia",
-      "Aprendizaje Autónomo"
+      "Gestión del Tiempo"
     ],
     "experienceTitle": "Trayectoria y Formación",
     "experiences": [
       {
         "id": 1,
-        "role": "Desarrollador Web (Titulado DAW)",
-        "company": "Formación Técnica",
-        "period": "Actualidad",
-        "description": "Desarrollo de aplicaciones web Full Stack. Especialización en la creación de APIs y consumo de las mismas a través de interfaces modernas."
+        "role": "Desarrollador Web Full Stack (Prácticas)",
+        "company": "Globant",
+        "period": "Mar 2026 - Jun 2026",
+        "description": "Mejora del tiempo de carga con Server Components de Next.js y React Query. Autenticación con NextAuth y JWT, control de acceso por roles e interfaces accesibles con Tailwind CSS."
       },
       {
         "id": 2,
-        "role": "Bootcamp Full-Stack Developer (+400h)",
+        "role": "Grado Superior en Desarrollo de Aplicaciones Web (DAW)",
+        "company": "IES María de Zayas y Sotomayor",
+        "period": "Jun 2026",
+        "description": "Desarrollo frontend y backend, bases de datos y despliegue. Proyecto final en equipo: Alexandria."
+      },
+      {
+        "id": 3,
+        "role": "Bootcamp Full Stack Developer (+400 h)",
         "company": "Upgrade Hub",
         "period": "2024",
-        "description": "Formación intensiva de más de 400 horas en desarrollo Full Stack, abarcando frontend, backend, bases de datos y despliegue de aplicaciones web."
+        "description": "Formación intensiva en frontend, backend, bases de datos y despliegue de aplicaciones web."
       }
     ]
   },
