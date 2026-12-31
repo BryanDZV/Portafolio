@@ -60,15 +60,23 @@ export function AnimatedSplitTitle({
   // ==========================================
   // QUE HACE: Renderiza HTML estático en el servidor.
   // POR QUE SE ELIGIO: Garantiza que Lighthouse y el navegador vean el texto instantáneamente, manteniendo el LCP en un estado óptimo.
+  const fullText = [line1, line2].filter(Boolean).join(" ");
+
   if (!isMounted) {
     const HeadingTag = as;
     return (
       <HeadingTag className={cn("leading-relaxed", className)}>
-        <span className={cn("inline-block", line1ClassName)}>{line1}</span>
+        <span className="sr-only">{fullText}</span>
+        <span className={cn("inline-block", line1ClassName)} aria-hidden="true">
+          {line1}
+        </span>
         {line2 && (
           <>
             <br />
-            <span className={cn("inline-block mt-2", line2ClassName)}>
+            <span
+              className={cn("inline-block mt-2", line2ClassName)}
+              aria-hidden="true"
+            >
               {line2}
             </span>
           </>
@@ -89,6 +97,7 @@ export function AnimatedSplitTitle({
       viewport={{ once: false, amount: viewportAmount }}
       className={cn("leading-relaxed", className)}
     >
+      <span className="sr-only">{fullText}</span>
       <TitleContent
         line1={line1}
         line2={line2}
@@ -112,6 +121,39 @@ interface TitleContentProps {
   letterVariants: Variants;
 }
 
+function AnimatedWords({
+  text,
+  lineKey,
+  letterVariants,
+  letterClassName,
+}: {
+  text: string;
+  lineKey: string;
+  letterVariants: Variants;
+  letterClassName: string;
+}) {
+  const words = text.split(/\s+/).filter(Boolean);
+
+  return words.map((word, wordIndex) => (
+    <span key={`${lineKey}-word-${wordIndex}`}>
+      {wordIndex > 0 ? " " : null}
+      <span className="inline-block whitespace-nowrap">
+        {word.split("").map((char: string, charIndex: number) => (
+          <m.span
+            key={`${lineKey}-${wordIndex}-${charIndex}`}
+            variants={letterVariants}
+            aria-hidden="true"
+            // Padding y margen negativo equivalentes: evita el recorte del gradiente sin alterar el ancho de la palabra.
+            className={cn("inline-block p-[0.18em] -m-[0.18em]", letterClassName)}
+          >
+            {char}
+          </m.span>
+        ))}
+      </span>
+    </span>
+  ));
+}
+
 function TitleContent({
   line1,
   line2,
@@ -121,33 +163,39 @@ function TitleContent({
 }: TitleContentProps) {
   return (
     <>
-      <span className={cn("inline-block", line1ClassName)}>
-        {line1.split("").map((char: string, index: number) => (
-          <m.span
-            key={`line1-${index}`}
-            variants={letterVariants}
-            className="inline-block p-2 -m-2"
-          >
-            {char === " " ? "\u00A0" : char}
-          </m.span>
-        ))}
+      <span
+        className={cn(
+          "inline-block max-w-full [word-spacing:0.12em]",
+          line1ClassName,
+        )}
+        aria-hidden="true"
+      >
+        <AnimatedWords
+          text={line1}
+          lineKey="line1"
+          letterVariants={letterVariants}
+          letterClassName=""
+        />
       </span>
 
       {line2 && (
         <>
           <br />
-          <span className={cn("inline-block mt-2", line2ClassName)}>
-            {line2.split("").map((char: string, index: number) => (
-              <m.span
-                key={`line2-${index}`}
-                variants={letterVariants}
-                // QUE HACE: Añade padding y margen negativo para compensar el bounding box de las letras.
-                // POR QUE SE ELIGIO: Evita que el texto con gradiente se "corte" en los bordes durante la animación (Glitch visual de webkit).
-                className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-cyan-400 p-3.5 -m-2"
-              >
-                {char === " " ? "\u00A0" : char}
-              </m.span>
-            ))}
+          <span
+            className={cn(
+              "inline-block mt-2 max-w-full [word-spacing:0.12em]",
+              line2ClassName,
+            )}
+            aria-hidden="true"
+          >
+            <AnimatedWords
+              text={line2}
+              lineKey="line2"
+              letterVariants={letterVariants}
+              // QUE HACE: Aplica el gradiente por letra y compensa el bounding box.
+              // POR QUE SE ELIGIO: Evita que el texto con gradiente se "corte" en los bordes durante la animación (Glitch visual de webkit).
+              letterClassName="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-cyan-400"
+            />
           </span>
         </>
       )}

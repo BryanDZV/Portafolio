@@ -47,7 +47,7 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
             line1={dictionary.title1}
             line2={dictionary.title2}
             viewportAmount={0.35}
-            className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9]"
+            className="text-[clamp(3.25rem,5.5vw,6rem)] font-black tracking-[-0.02em] leading-[0.95]"
             line1ClassName="text-foreground"
             line2ClassName="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-600 to-cyan-600 dark:via-purple-400 dark:to-cyan-400"
           />
