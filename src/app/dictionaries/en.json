@@ -136,7 +136,10 @@
       "login": "Go to login",
       "dashboard": "Go to the admin dashboard",
       "switchToLight": "Switch to light mode",
-      "switchToDark": "Switch to dark mode"
+      "switchToDark": "Switch to dark mode",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "menu": "Navigation menu"
     }
   },
   "footer": {

@@ -136,7 +136,10 @@
       "login": "Ir al inicio de sesión",
       "dashboard": "Ir al panel de administración",
       "switchToLight": "Cambiar a modo claro",
-      "switchToDark": "Cambiar a modo oscuro"
+      "switchToDark": "Cambiar a modo oscuro",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "menu": "Menú de navegación"
     }
   },
   "footer": {
