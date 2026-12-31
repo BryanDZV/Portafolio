@@ -143,8 +143,7 @@ function AnimatedWords({
             key={`${lineKey}-${wordIndex}-${charIndex}`}
             variants={letterVariants}
             aria-hidden="true"
-            // Padding y margen negativo equivalentes: evita el recorte del gradiente sin alterar el ancho de la palabra.
-            className={cn("inline-block p-[0.18em] -m-[0.18em]", letterClassName)}
+            className={cn("inline-block", letterClassName)}
           >
             {char}
           </m.span>
@@ -194,7 +193,8 @@ function TitleContent({
               letterVariants={letterVariants}
               // QUE HACE: Aplica el gradiente por letra y compensa el bounding box.
               // POR QUE SE ELIGIO: Evita que el texto con gradiente se "corte" en los bordes durante la animación (Glitch visual de webkit).
-              letterClassName="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-cyan-400"
+              // Padding y margen negativo equivalentes: evita el recorte del gradiente sin alterar el ancho de la palabra.
+              letterClassName="p-[0.18em] -m-[0.18em] text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-cyan-400"
             />
           </span>
         </>
