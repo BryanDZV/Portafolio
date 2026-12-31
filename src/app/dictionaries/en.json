@@ -102,18 +102,20 @@
   "projects": {
     "title1": "Projects.",
     "title2": "",
-    "subtitle": "Swipe to discover the future of development.",
+    "subtitle": "",
     "frontend": "Frontend",
     "backend": "Backend",
     "fullStack": "Full Stack",
     "orderButton": "Show Full Stack first",
     "cta": "LET'S TALK.",
     "cta_subtitle": "Have an idea in mind? Discover how we can build your next big project.",
-    "cta_button": "Start Project",
+    "cta_button": "Get in touch",
     "viewCode": "View Code",
     "viewDemo": "Live Demo",
     "noImage": "No image",
-    "more": "More about the project"
+    "more": "More about the project",
+    "featuredTitle": "Featured projects",
+    "viewAll": "View all projects"
   },
   "projectDetail": {
     "backLink": "Back to projects",

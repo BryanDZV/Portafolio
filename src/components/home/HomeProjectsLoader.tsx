@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ColdStartLoader } from "@/components/ui/ColdStartLoader";
+import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { SectionTransition } from "@/components/ui/SectionTransition";
 import type { Project } from "@/types/Project";
@@ -59,7 +60,7 @@ export function HomeProjectsLoader({
   if (variant === "featured") {
     return (
       <SectionTransition>
-        <ProjectsSection projects={projects} dictionary={dictionary} />
+        <FeaturedProjects projects={projects} dictionary={dictionary} />
       </SectionTransition>
     );
   }

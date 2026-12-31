@@ -109,11 +109,13 @@
     "orderButton": "Mostrar Full Stack primero",
     "cta": "HABLEMOS.",
     "cta_subtitle": "¿Tienes una idea en mente? Descubre cómo podemos construir tu próximo gran proyecto.",
-    "cta_button": "Empezar Proyecto",
+    "cta_button": "Contactar",
     "viewCode": "Ver Código",
     "viewDemo": "Demo Web",
     "noImage": "Sin imagen",
-    "more": "Más sobre el proyecto"
+    "more": "Más sobre el proyecto",
+    "featuredTitle": "Proyectos destacados",
+    "viewAll": "Ver todos los proyectos"
   },
   "projectDetail": {
     "backLink": "Volver a proyectos",

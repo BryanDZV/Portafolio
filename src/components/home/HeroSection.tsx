@@ -24,10 +24,10 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-screen items-center justify-center px-6 py-20 md:px-12 lg:px-24"
+      className="relative flex min-h-screen items-center justify-center pt-32 pb-20 md:py-20"
     >
       {/* ========= NUEVO: grid 2 columnas ========= */}
-      <div className="z-10 grid w-full max-w-8xl items-center gap-20 md:grid-cols-2 pointer-events-auto">
+      <div className="z-10 grid w-full max-w-7xl items-center gap-20 px-6 md:grid-cols-2 md:px-12 pointer-events-auto">
         {/* ===== COLUMNA IZQUIERDA: TEXTO ===== */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left gap-10">
           {/* Título */}
