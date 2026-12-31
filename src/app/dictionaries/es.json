@@ -113,7 +113,7 @@
     "viewCode": "Ver Código",
     "viewDemo": "Demo Web",
     "noImage": "Sin imagen",
-    "more": "Más sobre el proyecto",
+    "more": "Ver proyecto",
     "featuredTitle": "Proyectos destacados",
     "viewAll": "Ver todos los proyectos"
   },
@@ -127,12 +127,14 @@
     "notFoundDescription": "El proyecto que buscas no existe o ya no está disponible."
   },
   "nav": {
+    "home": "Inicio",
     "projects": "Proyectos",
     "about": "Sobre mí",
     "contact": "Contacto",
     "login": "Iniciar sesión",
     "dashboard": "Panel",
     "aria": {
+      "home": "Ir a la página de inicio",
       "about": "Ir a la sección Sobre mí",
       "projects": "Ir a la sección de proyectos",
       "contact": "Ir a la página de contacto",

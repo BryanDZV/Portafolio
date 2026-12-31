@@ -9,6 +9,7 @@ import {
   LogIn,
   Briefcase,
   LayoutDashboard,
+  Home,
   Menu,
   Moon,
   Sun,
@@ -17,15 +18,16 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useThemeStore } from "@/store/useThemeStore";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
-import { cn } from "@/lib/utils";
 
 interface NavbarDictionary {
+  home: string;
   projects: string;
   about: string;
   contact: string;
   login: string;
   dashboard: string;
   aria: {
+    home: string;
     about: string;
     projects: string;
     contact: string;
@@ -91,7 +93,27 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
     exit: { opacity: 0, y: -12 },
   };
 
+  const authItem = isLoggedIn
+    ? {
+        href: `/${currentLang}/dashboard`,
+        label: dictionary.dashboard,
+        ariaLabel: dictionary.aria.dashboard,
+        Icon: LayoutDashboard,
+      }
+    : {
+        href: `/${currentLang}/login`,
+        label: dictionary.login,
+        ariaLabel: dictionary.aria.login,
+        Icon: LogIn,
+      };
+
   const navItems = [
+    {
+      href: `/${currentLang}`,
+      label: dictionary.home,
+      ariaLabel: dictionary.aria.home,
+      Icon: Home,
+    },
     {
       href: `/${currentLang}/proyectos`,
       label: dictionary.projects,
@@ -110,21 +132,8 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
       ariaLabel: dictionary.aria.contact,
       Icon: Mail,
     },
+    authItem,
   ];
-
-  const authItem = isLoggedIn
-    ? {
-        href: `/${currentLang}/dashboard`,
-        label: dictionary.dashboard,
-        ariaLabel: dictionary.aria.dashboard,
-        Icon: LayoutDashboard,
-      }
-    : {
-        href: `/${currentLang}/login`,
-        label: dictionary.login,
-        ariaLabel: dictionary.aria.login,
-        Icon: LogIn,
-      };
 
   const themeAriaLabel = isDark
     ? dictionary.aria.switchToLight
@@ -138,7 +147,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
     const handleChange = () => {
       if (mediaQuery.matches) setIsMenuOpen(false);
     };
@@ -196,10 +205,10 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
       {/* Navegación de escritorio */}
       <m.div
         variants={navItemVariants}
-        className="pointer-events-auto relative z-50 hidden items-center gap-6 rounded-full border border-border bg-background/70 px-6 py-2.5 shadow-[0_0_30px_rgba(0,0,0,0.25)] backdrop-blur-md md:flex"
+        className="pointer-events-auto relative z-50 hidden items-center gap-3 rounded-full border border-border bg-background/70 px-6 py-2.5 shadow-[0_0_30px_rgba(0,0,0,0.25)] backdrop-blur-md lg:flex"
       >
         {navItems.map((item, index) => (
-          <div key={item.href} className="flex items-center gap-6">
+          <div key={item.href} className="flex items-center gap-3">
             {index > 0 && <div className="w-px h-4 bg-border"></div>}
             <m.div
               whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
@@ -219,29 +228,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
 
         <div className="w-px h-4 bg-border"></div>
 
-        {isLoggedIn && (
-          <>
-            <m.div
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
-            >
-              <Link
-                href={authItem.href}
-                aria-label={authItem.ariaLabel}
-                className={cn(
-                  DESKTOP_LINK_CLASS,
-                  "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
-                )}
-              >
-                <authItem.Icon className="w-4 h-4" />
-                <span>{authItem.label}</span>
-              </Link>
-            </m.div>
-
-            <div className="w-px h-4 bg-border"></div>
-          </>
-        )}
-
-        {/*  BOTÓN DE IDIOMAS --- */}
+        {/* BOTÓN DE IDIOMAS */}
         <LanguageSwitcher currentLang={currentLang} />
 
         {/* --- BOTÓN DE TEMA  --- */}
@@ -268,7 +255,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
       {/* Controles móviles */}
       <m.div
         variants={navItemVariants}
-        className="pointer-events-auto relative z-50 flex items-center gap-2 md:hidden"
+        className="pointer-events-auto relative z-50 flex items-center gap-2 lg:hidden"
       >
         <m.button
           ref={menuButtonRef}
@@ -303,7 +290,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-              className="pointer-events-auto fixed inset-0 z-40 cursor-default bg-black/40 backdrop-blur-sm focus-visible:outline-none md:hidden"
+              className="pointer-events-auto fixed inset-0 z-40 cursor-default bg-black/40 backdrop-blur-sm focus-visible:outline-none lg:hidden"
             />
             <m.div
               key="mobile-menu"
@@ -320,7 +307,7 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
                 duration: shouldReduceMotion ? 0 : 0.2,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="pointer-events-auto fixed left-4 right-4 top-20 z-50 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur-xl md:hidden"
+              className="pointer-events-auto fixed left-4 right-4 top-20 z-50 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
             >
               <div className="flex flex-col gap-1">
                 {navItems.map((item) => (
@@ -335,25 +322,6 @@ export function Navbar({ isLoggedIn = false, dictionary }: NavbarProps) {
                     <span>{item.label}</span>
                   </Link>
                 ))}
-
-                {isLoggedIn && (
-                  <>
-                    <div className="my-2 h-px bg-border" />
-
-                    <Link
-                      href={authItem.href}
-                      aria-label={authItem.ariaLabel}
-                      onClick={closeMenu}
-                      className={cn(
-                        MOBILE_LINK_CLASS,
-                        "border-primary/30 bg-primary/10 text-primary hover:border-primary hover:bg-primary/20 hover:text-primary",
-                      )}
-                    >
-                      <authItem.Icon className="h-4 w-4" />
-                      <span>{authItem.label}</span>
-                    </Link>
-                  </>
-                )}
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
