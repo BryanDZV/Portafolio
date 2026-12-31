@@ -71,7 +71,7 @@ export default async function RootLayout({
     // 'suppressHydrationWarning' es vital para evitar errores de consola cuando el tema guardado en LocalStorage difiere del renderizado inicial.
     <html lang={lang} suppressHydrationWarning data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground transition-colors duration-300`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen bg-background text-foreground transition-colors duration-300`}
       >
         {/* QUE HACE: Orquesta la carga de animaciones y la lógica de tema global. */}
         {/* POR QUE SE ELIGIO: Envolver 'children' con ambos providers garantiza que cualquier componente pueda usar animaciones y reaccionar al modo oscuro. */}
