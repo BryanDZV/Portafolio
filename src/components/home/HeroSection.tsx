@@ -3,18 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { m, useInView, useReducedMotion } from "framer-motion";
-import { Terminal, Sparkles } from "lucide-react";
+import { m } from "framer-motion";
+import { Terminal } from "lucide-react";
 import { AnimatedSplitTitle } from "@/components/ui/AnimatedSplitTitle";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { HeroDictionary } from "@/types/HeroDictionary";
 
 export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
-  const shouldReduceMotion = useReducedMotion() ?? false;
   const [isMounted, setIsMounted] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const sectionInView = useInView(sectionRef, { amount: 0.2, once: false });
-  const shouldAnimateLoops = !shouldReduceMotion && sectionInView;
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -33,24 +30,13 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
       <div className="z-10 grid w-full max-w-8xl items-center gap-20 md:grid-cols-2 pointer-events-auto">
         {/* ===== COLUMNA IZQUIERDA: TEXTO ===== */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left gap-10">
-          {/* Badge */}
-          <m.div
-            animate={shouldAnimateLoops ? { y: [0, -5, 0] } : undefined}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 dark:bg-foreground/5 border border-primary/20 dark:border-border text-primary text-sm font-medium tracking-widest uppercase"
-          >
-            <Sparkles className="h-3 w-3 fill-primary" /> {dictionary.badge}
-          </m.div>
-
           {/* Título */}
           <AnimatedSplitTitle
             as="h1"
-            line1={dictionary.title1}
-            line2={dictionary.title2}
+            line1={dictionary.title}
             viewportAmount={0.35}
             className="text-[clamp(3.25rem,5.5vw,6rem)] font-black tracking-[-0.02em] leading-[0.95]"
-            line1ClassName="text-foreground"
-            line2ClassName="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-600 to-cyan-600 dark:via-purple-400 dark:to-cyan-400"
+            line1ClassName="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-600 to-cyan-600 dark:via-purple-400 dark:to-cyan-400"
           />
 
           {/* Subtítulo + descripción */}
@@ -60,7 +46,10 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
             transition={{ duration: 0.6, delay: 0.9 }}
             className="text-xl md:text-2xl text-foreground/80 max-w-xl font-medium leading-relaxed"
           >
-            {dictionary.subtitle}. {dictionary.description}
+            <span className="block">{dictionary.subtitle}</span>
+            <span className="mt-3 block text-base md:text-lg text-muted-foreground font-normal">
+              {dictionary.description}
+            </span>
           </m.p>
 
           {/* Botón CTA */}

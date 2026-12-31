@@ -173,7 +173,7 @@ function TitleContent({
           text={line1}
           lineKey="line1"
           letterVariants={letterVariants}
-          letterClassName=""
+          letterClassName={line1ClassName ?? ""}
         />
       </span>
 

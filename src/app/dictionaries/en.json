@@ -1,9 +1,7 @@
 {
   "hero": {
-    "badge": "Portfolio v1.0",
-    "title1": "Portfolio",
-    "title2": "Bryan Zavala.",
-    "subtitle": "Full Stack Developer",
+    "title": "Bryan Zavala.",
+    "subtitle": "Full Stack Developer · Java, Spring Boot and React",
     "description": "Welcome to my portfolio. Here you'll find a selection of projects that reflect the technology I use.",
     "cta_button": "VIEW PROJECTS",
     "imageAlt": "Photo of Bryan Zavala"
