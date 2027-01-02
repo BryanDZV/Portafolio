@@ -3,9 +3,7 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { m } from "framer-motion";
 import { BookOpen, Code2, ExternalLink, Terminal } from "lucide-react";
-import { use3DTilt } from "@/hooks/use3DTilt";
 import { IconBrandGithub } from "@tabler/icons-react";
 import {
   getTechIcon,
@@ -33,16 +31,16 @@ type ProjectCardProps = {
   moreHref: string;
   labels: ProjectCardLabels;
 };
-const CARD_PERSPECTIVE_CLASS =
-  "w-full h-full flex justify-center pointer-events-auto [perspective:1200px]";
+const CARD_WRAPPER_CLASS =
+  "group/card w-full h-full flex justify-center pointer-events-auto";
 
 const CARD_SURFACE_CLASS =
-  "relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/[0.1] bg-white/0 p-4 shadow-2xl transition-colors duration-300 dark:border-border dark:bg-card/0  sm:p-5 md:p-6 lg:p-7";
+  "relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/[0.1] bg-white/0 p-4 shadow-sm transition-[transform,border-color,box-shadow] duration-300 ease-out group-hover/card:border-primary/50 group-hover/card:shadow-xl group-hover/card:shadow-primary/20 group-focus-within/card:border-primary/50 group-focus-within/card:shadow-xl group-focus-within/card:shadow-primary/20 motion-safe:group-hover/card:-translate-y-1 motion-safe:group-focus-within/card:-translate-y-1 dark:border-border dark:bg-card/0 sm:p-5 md:p-6 lg:p-7";
 
 const CARD_HEADER_CLASS = "shrink-0";
 
 const CARD_TITLE_CLASS =
-  "flex items-center gap-2 text-2xl font-bold tracking-tight text-card-project-title md:text-3xl";
+  "flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground md:text-3xl";
 
 const CARD_TITLE_ICON_CLASS = "h-5 w-5 text-primary md:h-6 md:w-6";
 
@@ -60,10 +58,13 @@ const CARD_ACTIONS_CLASS =
   "mt-auto flex shrink-0 items-center justify-between border-t border-border pt-4";
 
 const CARD_LINK_CLASS =
-  "group flex items-center gap-2 rounded-sm text-sm font-mono text-black underline decoration-transparent underline-offset-4 transition-all duration-200 hover:text-cyan-500 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-white dark:hover:text-cyan-400 md:gap-2.5 md:text-base";
+  "group/link flex items-center gap-2 rounded-sm text-sm font-mono text-foreground underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-primary hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:gap-2.5 md:text-base";
 
 const CARD_DEMO_LINK_CLASS =
-  "group flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold font-mono text-white shadow-lg transition-all duration-200 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:gap-2.5 md:text-base hover:text-cyan-500";
+  "group/link flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold font-mono text-white shadow-lg transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:gap-2.5 md:text-base";
+
+const CARD_LINK_ICON_CLASS =
+  "transition-transform duration-200 motion-safe:group-hover/link:translate-x-0.5";
 
 const CARD_MORE_WRAPPER_CLASS = "mt-4 shrink-0";
 
@@ -80,8 +81,6 @@ export function ProjectCard({
   moreHref,
   labels,
 }: ProjectCardProps) {
-  const { ref, onMouseMove, onMouseLeave } = use3DTilt();
-
   const resolvedTechBadges: ResolvedTechBadge[] = useMemo(
     () =>
       techStack.map((tech, index) => ({
@@ -93,34 +92,22 @@ export function ProjectCard({
   );
 
   return (
-    <div className={CARD_PERSPECTIVE_CLASS}>
-      <m.div
-        ref={ref}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-        className={CARD_SURFACE_CLASS}
-      >
-        <div
-          style={{ transform: "translateZ(40px)" }}
-          className={CARD_HEADER_CLASS}
-        >
+    <div className={CARD_WRAPPER_CLASS}>
+      <div className={CARD_SURFACE_CLASS}>
+        <div className={CARD_HEADER_CLASS}>
           <h3 className={CARD_TITLE_CLASS}>
             <Terminal className={CARD_TITLE_ICON_CLASS} /> {title}
           </h3>
         </div>
 
-        <m.div
-          whileHover={{ scale: 1.01, y: -15 }}
-          transition={{ type: "spring", stiffness: 320 }}
-          className={CARD_IMAGE_CLASS}
-        >
+        <div className={CARD_IMAGE_CLASS}>
           {imageUrl ? (
             <Image
               src={imageUrl}
               alt={title}
               fill
               sizes="(max-width: 768px) 92vw, (max-width: 1280px) 460px, 520px"
-              className="object-cover border border-black/5 shadow-lg dark:border-border"
+              className="object-cover border border-black/5 shadow-lg transition-transform duration-300 ease-out dark:border-border motion-safe:group-hover/card:scale-[1.04] motion-safe:group-focus-within/card:scale-[1.04]"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center rounded-xl border border-border bg-secondary/50">
@@ -129,7 +116,7 @@ export function ProjectCard({
               </span>
             </div>
           )}
-        </m.div>
+        </div>
 
         {description ? (
           <p className="mt-4 line-clamp-2 text-sm text-muted-foreground">
@@ -137,10 +124,7 @@ export function ProjectCard({
           </p>
         ) : null}
 
-        <div
-          style={{ transform: "translateZ(60px)" }}
-          className={CARD_BADGES_CLASS}
-        >
+        <div className={CARD_BADGES_CLASS}>
           {resolvedTechBadges.map((badge) => (
             <span key={badge.key} className={CARD_BADGE_CLASS}>
               {badge.icon ? (
@@ -156,45 +140,37 @@ export function ProjectCard({
           ))}
         </div>
 
-        <div
-          style={{ transform: "translateZ(40px)" }}
-          className={CARD_ACTIONS_CLASS}
-        >
+        <div className={CARD_ACTIONS_CLASS}>
           {githubUrl ? (
-            <m.a
+            <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="pointer"
-              whileHover={{ scale: 1.3 }}
-              whileTap={{ scale: 0.95 }}
               className={CARD_LINK_CLASS}
             >
-              <IconBrandGithub size={16} /> {labels.viewCode}
-            </m.a>
+              <IconBrandGithub size={16} className={CARD_LINK_ICON_CLASS} />{" "}
+              {labels.viewCode}
+            </a>
           ) : (
             <span />
           )}
 
           {liveUrl ? (
-            <m.a
+            <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="pointer"
-              whileHover={{ scale: 1.35 }}
-              whileTap={{ scale: 0.95 }}
               className={CARD_DEMO_LINK_CLASS}
             >
-              <ExternalLink size={14} /> {labels.viewDemo}
-            </m.a>
+              <ExternalLink size={14} className={CARD_LINK_ICON_CLASS} />{" "}
+              {labels.viewDemo}
+            </a>
           ) : null}
         </div>
 
-        <div
-          style={{ transform: "translateZ(40px)" }}
-          className={CARD_MORE_WRAPPER_CLASS}
-        >
+        <div className={CARD_MORE_WRAPPER_CLASS}>
           <Link
             href={moreHref}
             data-cursor="pointer"
@@ -204,7 +180,7 @@ export function ProjectCard({
             {labels.more}
           </Link>
         </div>
-      </m.div>
+      </div>
     </div>
   );
 }

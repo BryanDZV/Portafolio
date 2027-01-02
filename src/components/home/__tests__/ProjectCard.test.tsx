@@ -1,13 +1,7 @@
-import React, { createRef } from "react";
+import React from "react";
 import { render, screen } from "@testing-library/react";
 
 import { ProjectCard } from "../ProjectCard";
-
-const mockUse3DTilt = jest.fn();
-
-jest.mock("@/hooks/use3DTilt", () => ({
-  use3DTilt: () => mockUse3DTilt(),
-}));
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -64,16 +58,6 @@ describe("ProjectCard", () => {
     noImage: "Sin imagen",
     more: "Más sobre el proyecto",
   };
-
-  beforeEach(() => {
-    mockUse3DTilt.mockReturnValue({
-      ref: createRef<HTMLDivElement>(),
-      rotateX: 0,
-      rotateY: 0,
-      onMouseMove: jest.fn(),
-      onMouseLeave: jest.fn(),
-    });
-  });
 
   it("renders project content and action links", () => {
     const { container } = render(
