@@ -75,7 +75,7 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
           <div className="relative aspect-square w-[70%] max-w-sm rounded-full bg-linear-to-br from-primary via-purple-500 to-cyan-500 p-1">
             <div className="h-full w-full overflow-hidden rounded-full bg-background">
               <Image
-                src="/images/bryan-zavala.png"
+                src="/images/bryan-zavala.jpg"
                 alt={dictionary.imageAlt}
                 width={1080}
                 height={1080}
