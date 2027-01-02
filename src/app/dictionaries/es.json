@@ -4,7 +4,12 @@
     "subtitle": "Desarrollador Full Stack · Java, Spring Boot y React",
     "description": "Creo aplicaciones web completas, del backend a la interfaz. Aquí tienes una selección de mis proyectos, con código y demo.",
     "cta_button": "VER PROYECTOS",
-    "imageAlt": "Foto de Bryan Zavala"
+    "imageAlt": "Foto de Bryan Zavala",
+    "socials": {
+      "githubLabel": "Abrir perfil de GitHub de Bryan Zavala",
+      "linkedinLabel": "Abrir perfil de LinkedIn de Bryan Zavala",
+      "downloadCV": "Descargar CV"
+    }
   },
   "about": {
     "title": "Sobre Mí",
@@ -102,11 +107,13 @@
   "projects": {
     "title1": "Proyectos.",
     "title2": "",
-    "subtitle": "",
+    "subtitle": "Aplicaciones que he diseñado y construido, del frontend al backend.",
     "frontend": "Frontend",
     "backend": "Backend",
     "fullStack": "Full Stack",
     "orderButton": "Mostrar Full Stack primero",
+    "waitingData": "Esperando datos...",
+    "noProjectsInCategory": "Sin proyectos en esta categoría.",
     "cta": "HABLEMOS.",
     "cta_subtitle": "¿Tienes una idea en mente? Descubre cómo podemos construir tu próximo gran proyecto.",
     "cta_button": "Contactar",
@@ -155,7 +162,12 @@
     "nav_contact": "Contacto",
     "back_to_top": "Volver arriba",
     "copyright_rights": "Todos los derechos reservados.",
-    "built_in": "Construido en Madrid"
+    "built_in": "Construido en Madrid",
+    "socials": {
+      "githubLabel": "Abrir perfil de GitHub de Bryan Zavala",
+      "linkedinLabel": "Abrir perfil de LinkedIn de Bryan Zavala",
+      "downloadCV": "Descargar CV"
+    }
   },
   "contact": {
     "pageTitle": "Contacto",

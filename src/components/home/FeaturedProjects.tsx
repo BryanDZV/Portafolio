@@ -46,7 +46,7 @@ export function FeaturedProjects({
               return (
                 <article
                   key={project.id}
-                  className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center md:gap-8"
+                  className="group/article grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center md:gap-8"
                 >
                   <div
                     className={cn(
@@ -54,14 +54,14 @@ export function FeaturedProjects({
                       imageOnRight ? "md:order-2" : "md:order-1",
                     )}
                   >
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-muted">
+                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-muted transition-colors duration-300 group-hover/article:border-primary/50 group-focus-within/article:border-primary/50">
                       {project.imageUrl ? (
                         <Image
                           src={project.imageUrl}
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 92vw, (max-width: 1280px) 58vw, 720px"
-                          className="object-cover object-top"
+                          className="object-cover object-top transition-transform duration-300 ease-out motion-safe:group-hover/article:scale-[1.04] motion-safe:group-focus-within/article:scale-[1.04]"
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center">

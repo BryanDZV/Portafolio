@@ -9,6 +9,8 @@ import { getInViewReveal } from "@/components/ui/motion-presets";
 import type { Project } from "@/types/Project";
 import type { ProjectsDictionary } from "@/types/ProjectSection";
 import { ArrowDownUp } from "lucide-react";
+import { LottieAnimation } from "@/components/atoms/LottieAnimation";
+import projectsAnimation from "@/assets/lotties/projects.json";
 
 type ProjectCategory = "frontend" | "backend" | "fullStack";
 
@@ -118,23 +120,36 @@ export function ProjectsSection({
     >
       <div className="flex flex-col gap-12 md:gap-16 pointer-events-none pt-4 md:pt-8 pb-4">
         <div className="mx-auto w-full max-w-7xl px-6 md:px-12 shrink-0 z-20 mb-2 md:mb-4 mt-2 md:mt-0">
-          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
-            {dictionary.title1}
-          </h1>
-          <m.p
-            initial={headingReveal.initial}
-            whileInView={headingReveal.whileInView}
-            viewport={{ once: false }}
-            transition={headingReveal.transition}
-            className="mt-2 md:mt-3 text-lg md:text-xl lg:text-2xl font-semibold text-projects-subtitle max-w-3xl"
-          >
-            {dictionary.subtitle}
-          </m.p>
+          <div className="flex items-center justify-between gap-6 md:min-h-[180px]">
+            <div className="min-w-0">
+              <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+                {dictionary.title1}
+              </h1>
+              <m.p
+                initial={headingReveal.initial}
+                whileInView={headingReveal.whileInView}
+                viewport={{ once: false }}
+                transition={headingReveal.transition}
+                className="mt-2 md:mt-3 text-lg md:text-xl lg:text-2xl font-semibold text-muted-foreground max-w-3xl"
+              >
+                {dictionary.subtitle}
+              </m.p>
+            </div>
+            <div
+              aria-hidden="true"
+              className="hidden h-[180px] w-[180px] shrink-0 md:block"
+            >
+              <LottieAnimation
+                animationData={projectsAnimation}
+                className="h-full w-full"
+              />
+            </div>
+          </div>
         </div>
 
         <div>
           {projects.length === 0 ? (
-            <SectionEmptyState message="Esperando datos..." />
+            <SectionEmptyState message={dictionary.waitingData} />
           ) : (
             <>
               <div className="pointer-events-auto mx-auto mb-8 flex w-full max-w-7xl justify-end px-6 md:px-12">
@@ -166,7 +181,9 @@ export function ProjectsSection({
 
                     <div className={SECTION_GRID_CLASS}>
                       {sectionProjects.length === 0 ? (
-                        <SectionEmptyState message="Sin proyectos en esta categoría." />
+                        <SectionEmptyState
+                          message={dictionary.noProjectsInCategory}
+                        />
                       ) : (
                         sectionProjects.map((project) => (
                           <ProjectCard
