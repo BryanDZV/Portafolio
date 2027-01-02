@@ -151,7 +151,7 @@ export default function ContactSection({
               />
             </div>
 
-            <div className="pt-2">
+            <div className="hidden pt-2 lg:block">
               <BackLink href={homeHref} label={data.backLink} />
             </div>
           </div>
@@ -163,6 +163,10 @@ export default function ContactSection({
             contactEmail={data.email}
             action={sendContactAction}
           />
+        </div>
+
+        <div className="lg:hidden">
+          <BackLink href={homeHref} label={data.backLink} />
         </div>
       </div>
     </section>

@@ -79,7 +79,12 @@ function ContactFormContent({
     }
 
     if (state.status === "success") {
-      successRef.current?.focus();
+      const node = successRef.current;
+      if (!node) {
+        return;
+      }
+      node.focus({ preventScroll: true });
+      node.scrollIntoView({ block: "center" });
     }
   }, [state]);
 
@@ -89,7 +94,7 @@ function ContactFormContent({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-center justify-center gap-4 py-6 text-center outline-none"
+        className="flex min-h-[500px] flex-col items-center justify-center gap-4 py-6 text-center outline-none"
       >
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
           <Check className="h-7 w-7" aria-hidden="true" />
@@ -161,7 +166,7 @@ function ContactFormContent({
           defaultValue={values?.name ?? ""}
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? "contact-name-error" : undefined}
-          className="h-11"
+          className="h-11 text-[16px] md:text-sm"
         />
         {nameError ? (
           <p
@@ -187,7 +192,7 @@ function ContactFormContent({
           defaultValue={values?.email ?? ""}
           aria-invalid={Boolean(emailError)}
           aria-describedby={emailError ? "contact-email-error" : undefined}
-          className="h-11"
+          className="h-11 text-[16px] md:text-sm"
         />
         {emailError ? (
           <p
@@ -210,7 +215,7 @@ function ContactFormContent({
           defaultValue={values?.message ?? ""}
           aria-invalid={Boolean(messageError)}
           aria-describedby={messageError ? "contact-message-error" : undefined}
-          className="min-h-36 p-3"
+          className="min-h-36 p-3 text-[16px] md:text-sm"
         />
         {messageError ? (
           <p
