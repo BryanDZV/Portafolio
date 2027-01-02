@@ -130,7 +130,7 @@ export function ProjectsSection({
                 whileInView={headingReveal.whileInView}
                 viewport={{ once: false }}
                 transition={headingReveal.transition}
-                className="mt-2 md:mt-3 text-lg md:text-xl lg:text-2xl font-semibold text-projects-subtitle max-w-3xl"
+                className="mt-2 md:mt-3 text-lg md:text-xl lg:text-2xl font-semibold text-muted-foreground max-w-3xl"
               >
                 {dictionary.subtitle}
               </m.p>
