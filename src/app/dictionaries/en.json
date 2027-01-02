@@ -159,15 +159,56 @@
   },
   "contact": {
     "pageTitle": "Contact",
-    "description": "Tell me about the business objective, technical scope, and project constraints. I'll respond with a clear proposal for architecture and execution.",
+    "description": "Do you have an offer, a project or a question? Write to me and I'll get back to you as soon as possible.",
+    "emailHeading": "Send me an email",
+    "socialHeading": "My socials",
     "emailLabel": "Send email to Bryan Zavala",
-    "email": "bryan.dweb@gmail.com",
+    "email": "dev.bryanzavala@gmail.com",
     "backLink": "Back to Home",
     "availability": "Available for new opportunities",
     "location": "Madrid, Spain (Remote / On-site)",
     "socials": {
       "githubLabel": "GitHub",
       "linkedinLabel": "LinkedIn"
+    },
+    "form": {
+      "title": "Send me a message",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "message": "Message",
+      "messagePlaceholder": "Tell me what's on your mind...",
+      "submit": "Send message",
+      "sending": "Sending...",
+      "privacy": "I'll only use your details to reply to you.",
+      "successTitle": "Message sent!",
+      "successText": "Thanks for reaching out. I'll get back to you as soon as possible.",
+      "sendAnother": "Send another message",
+      "fieldErrors": {
+        "name": {
+          "required": "Please enter your name.",
+          "invalid": "This name is not valid.",
+          "tooShort": "The name is too short.",
+          "tooLong": "The name is too long."
+        },
+        "email": {
+          "required": "Please enter your email address.",
+          "invalid": "This email address is not valid.",
+          "tooShort": "The email address is too short.",
+          "tooLong": "The email address is too long."
+        },
+        "message": {
+          "required": "Please enter a message.",
+          "invalid": "This message is not valid.",
+          "tooShort": "The message is too short.",
+          "tooLong": "The message is too long."
+        }
+      },
+      "formErrors": {
+        "rateLimit": "You've sent too many messages. Please try again later or email me at",
+        "server": "I couldn't send your message. Please try again or email me at"
+      }
     }
   }
 }

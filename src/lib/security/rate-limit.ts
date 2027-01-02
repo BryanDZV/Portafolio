@@ -1,4 +1,4 @@
-type RateLimitScope = "login" | "create-project" | "delete-project";
+type RateLimitScope = "login" | "create-project" | "delete-project" | "contact";
 
 interface RateLimitConfig {
   limit: number;
@@ -22,6 +22,10 @@ const RATE_LIMITS: Record<RateLimitScope, RateLimitConfig> = {
   "delete-project": {
     limit: 20,
     windowMs: 60 * 1000,
+  },
+  contact: {
+    limit: 5,
+    windowMs: 10 * 60 * 1000,
   },
 };
 

@@ -159,7 +159,9 @@
   },
   "contact": {
     "pageTitle": "Contacto",
-    "description": "Una pequeña sección para que tengas mis datos de contacto y puedas comunicarte conmigo. Esperando a nuevas oportunidades y colaboraciones.",
+    "description": "¿Tienes una oferta, un proyecto o una duda? Escríbeme y te respondo lo antes posible.",
+    "emailHeading": "Envíame un correo",
+    "socialHeading": "Mis redes",
     "emailLabel": "Enviar correo a Bryan Zavala",
     "email": "dev.bryanzavala@gmail.com",
     "backLink": "Volver al inicio",
@@ -168,6 +170,45 @@
     "socials": {
       "githubLabel": "GitHub",
       "linkedinLabel": "LinkedIn"
+    },
+    "form": {
+      "title": "Envíame un mensaje",
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "email": "Correo electrónico",
+      "emailPlaceholder": "tu@correo.com",
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntame qué tienes en mente...",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando...",
+      "privacy": "Solo usaré tus datos para responderte.",
+      "successTitle": "¡Mensaje enviado!",
+      "successText": "Gracias por escribirme. Te responderé lo antes posible.",
+      "sendAnother": "Enviar otro mensaje",
+      "fieldErrors": {
+        "name": {
+          "required": "Escribe tu nombre.",
+          "invalid": "El nombre no es válido.",
+          "tooShort": "El nombre es demasiado corto.",
+          "tooLong": "El nombre es demasiado largo."
+        },
+        "email": {
+          "required": "Escribe tu correo electrónico.",
+          "invalid": "El correo electrónico no es válido.",
+          "tooShort": "El correo electrónico es demasiado corto.",
+          "tooLong": "El correo electrónico es demasiado largo."
+        },
+        "message": {
+          "required": "Escribe un mensaje.",
+          "invalid": "El mensaje no es válido.",
+          "tooShort": "El mensaje es demasiado corto.",
+          "tooLong": "El mensaje es demasiado largo."
+        }
+      },
+      "formErrors": {
+        "rateLimit": "Has enviado demasiados mensajes. Inténtalo más tarde o escríbeme a",
+        "server": "No he podido enviar tu mensaje. Inténtalo de nuevo o escríbeme a"
+      }
     }
   }
 }
