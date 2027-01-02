@@ -48,7 +48,7 @@ El proyecto tiene dos objetivos:
 - Página de proyectos con todos los trabajos agrupados en Frontend, Backend y Full Stack, y un botón para mostrar primero la categoría Full Stack.
 - Página de detalle para cada proyecto.
 - Página "Sobre mí" con experiencia, habilidades y stack tecnológico.
-- Página de contacto con email, ubicación y redes sociales.
+- Página de contacto con email, ubicación, redes sociales y formulario de contacto (se activa con `CONTACT_FORM_ENABLED`).
 - Cambio de idioma entre español e inglés.
 - Cambio entre tema claro y oscuro.
 - Animaciones con Framer Motion, respetando la preferencia del usuario por reducir movimiento.
@@ -258,6 +258,18 @@ La variable `NEXT_PUBLIC_API_URL` debe apuntar a la raíz de la API del backend.
 
 El formulario del frontend usa nombres visuales como `imageFile`, `techStack`, `githubUrl` y `liveUrl`. Las Server Actions adaptan algunos nombres al contrato que espera Java antes de enviar la petición.
 
+### Flujo del formulario de contacto
+
+El frontend ya incluye el formulario, pero el backend todavía no tiene el endpoint `POST /api/contact`. Hasta que exista, los envíos reales devuelven un error controlado y el formulario debe permanecer desactivado en producción (`CONTACT_FORM_ENABLED=false`).
+
+```mermaid
+flowchart LR
+    V[Visitante] --> A[Server Action sendContactAction]
+    A --> C{Trampa, validación y límite por IP}
+    C -->|Bot o error| R[Éxito silencioso o error controlado]
+    C -->|Datos válidos| S[Spring Boot<br/>POST /contact · pendiente]
+```
+
 ## Instalación local
 
 ### Requisitos
@@ -309,11 +321,13 @@ Si el backend no está encendido, la interfaz pública muestra un estado vacío 
 
 - `NEXT_PUBLIC_API_URL`: dónde está el backend. Decide qué datos se ven.
 - `NEXT_PUBLIC_SITE_URL`: dónde está este frontend. Se utiliza para construir las URLs absolutas de Open Graph. Va sin `/es` al final.
+- `CONTACT_FORM_ENABLED`: activa el formulario de contacto. En local se puede poner `true`; en producción solo debe ponerse `true` cuando el backend tenga `POST /api/contact`.
 
-| Variable               | En local                    | En producción                        |
-| ---------------------- | --------------------------- | ------------------------------------ |
-| `NEXT_PUBLIC_API_URL`  | `http://localhost:8080/api` | URL del backend en Render + `/api`   |
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000`     | `https://portafolio.bryanzavala.com` |
+| Variable               | En local                    | En producción                                 |
+| ---------------------- | --------------------------- | --------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`  | `http://localhost:8080/api` | URL del backend en Render + `/api`            |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000`     | `https://portafolio.bryanzavala.com`          |
+| `CONTACT_FORM_ENABLED` | `true`                      | `true` solo cuando exista `POST /api/contact` |
 
 Los valores de producción se configuran en el panel del servicio donde está desplegada la web, no en `.env.local`. Al hacer `git push` no hay que cambiar nada. Si se modifica una variable en ese panel, hay que volver a desplegar.
 
@@ -371,8 +385,10 @@ Si un paso falla, los siguientes no se ejecutan y el commit queda marcado en roj
 
 ## Pruebas actuales
 
-Las pruebas existentes están centradas en componentes y comportamiento visible:
+Las pruebas existentes están centradas en la lógica del formulario de contacto y el comportamiento visible de los componentes:
 
+- `contact-form`: valida los campos, normaliza espacios y saltos de línea y detecta el campo trampa.
+- `ContactForm`: envía los datos, muestra errores con foco y alerta accesible, y permite enviar otro mensaje.
 - `ProjectCard`: muestra título, imagen, tecnologías, enlaces y fallback cuando faltan datos.
 - `Button`: renderiza un botón accesible.
 - `LanguageSwitcher`: cambia de `/es/contacto` a `/en/contacto` conservando la página actual.
