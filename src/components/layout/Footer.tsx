@@ -14,6 +14,11 @@ interface FooterDictionary {
   back_to_top: string;
   copyright_rights: string;
   built_in: string;
+  socials: {
+    githubLabel: string;
+    linkedinLabel: string;
+    downloadCV: string;
+  };
 }
 
 export function Footer({
@@ -112,7 +117,12 @@ export function Footer({
             className="flex flex-col items-center md:items-end space-y-6"
           >
             {/* Componente Modular Inyectado para unificar el diseño */}
-            <SocialLinks className="gap-6" />
+            <SocialLinks
+              className="gap-6"
+              githubAriaLabel={dictionary.socials.githubLabel}
+              linkedinAriaLabel={dictionary.socials.linkedinLabel}
+              downloadCVLabel={dictionary.socials.downloadCV}
+            />
 
             <m.button
               whileHover={shouldReduceMotion ? undefined : { y: -5 }}

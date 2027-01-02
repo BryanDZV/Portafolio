@@ -134,7 +134,7 @@ export function ProjectsSection({
 
         <div>
           {projects.length === 0 ? (
-            <SectionEmptyState message="Esperando datos..." />
+            <SectionEmptyState message={dictionary.waitingData} />
           ) : (
             <>
               <div className="pointer-events-auto mx-auto mb-8 flex w-full max-w-7xl justify-end px-6 md:px-12">
@@ -166,7 +166,9 @@ export function ProjectsSection({
 
                     <div className={SECTION_GRID_CLASS}>
                       {sectionProjects.length === 0 ? (
-                        <SectionEmptyState message="Sin proyectos en esta categoría." />
+                        <SectionEmptyState
+                          message={dictionary.noProjectsInCategory}
+                        />
                       ) : (
                         sectionProjects.map((project) => (
                           <ProjectCard

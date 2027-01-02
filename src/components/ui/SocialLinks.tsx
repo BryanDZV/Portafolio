@@ -9,8 +9,9 @@ interface SocialLinksProps {
   className?: string;
   githubUrl?: string;
   linkedinUrl?: string;
-  githubAriaLabel?: string;
-  linkedinAriaLabel?: string;
+  githubAriaLabel: string;
+  linkedinAriaLabel: string;
+  downloadCVLabel?: string;
   showDownloadCV?: boolean;
   iconLinkClassName?: string;
 }
@@ -19,8 +20,9 @@ export function SocialLinks({
   className,
   githubUrl = "https://github.com/BryanDZV",
   linkedinUrl = "https://www.linkedin.com/in/bryanzavaladev/",
-  githubAriaLabel = "Abrir perfil de GitHub de Bryan Zavala",
-  linkedinAriaLabel = "Abrir perfil de LinkedIn de Bryan Zavala",
+  githubAriaLabel,
+  linkedinAriaLabel,
+  downloadCVLabel,
   showDownloadCV = true,
   iconLinkClassName,
 }: SocialLinksProps) {
@@ -52,7 +54,7 @@ export function SocialLinks({
       </a>
       {showDownloadCV ? (
         <DownloadButtonCV
-          label="Descargar CV"
+          label={downloadCVLabel ?? ""}
           fileUrl="/documents/CV_Bryan_Zavala_FullStack.pdf"
         />
       ) : null}

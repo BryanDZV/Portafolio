@@ -7,6 +7,8 @@ export interface ProjectsDictionary {
   backend: string;
   fullStack: string;
   orderButton: string;
+  waitingData: string;
+  noProjectsInCategory: string;
   cta: string;
   cta_subtitle: string;
   cta_button: string;

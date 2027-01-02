@@ -63,7 +63,11 @@ export function HeroSection({ dictionary }: { dictionary: HeroDictionary }) {
           </a>
 
           {/* Social Links*/}
-          <SocialLinks />
+          <SocialLinks
+            githubAriaLabel={dictionary.socials.githubLabel}
+            linkedinAriaLabel={dictionary.socials.linkedinLabel}
+            downloadCVLabel={dictionary.socials.downloadCV}
+          />
         </div>
 
         {/* ===== COLUMNA DERECHA: AVATAR ===== */}
