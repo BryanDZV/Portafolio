@@ -8,17 +8,20 @@ export interface SocialLinks {
 export interface ContactPageData {
   pageTitle: string;
   description: string;
-  emailLabel: string;
+  emailHeading: string;
+  socialHeading: string;
   email: string;
   backLink: string;
   availability: string; // Ej: "Disponible para nuevas oportunidades"
   location: string; // Ej: "Madrid, España"
   socials: SocialLinks;
+  form: ContactFormTexts;
 }
 
 export interface ContactSectionProps {
   data: ContactPageData;
   homeHref: string;
+  showForm: boolean;
 }
 
 export interface ContactFieldErrorTexts {

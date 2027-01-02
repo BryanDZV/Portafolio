@@ -65,12 +65,18 @@ export async function sendContactAction(
       return { status: "success" };
     }
 
+    console.error("[contact] Backend responded with status:", response.status);
+
     if (response.status === 429) {
       return buildErrorState(values, "rateLimit");
     }
 
     return buildErrorState(values, "server");
-  } catch {
+  } catch (error) {
+    console.error(
+      "[contact] Request failed:",
+      error instanceof Error ? error.name : "UnknownError",
+    );
     return buildErrorState(values, "server");
   }
 }

@@ -162,7 +162,6 @@
     "description": "¿Tienes una oferta, un proyecto o una duda? Escríbeme y te respondo lo antes posible.",
     "emailHeading": "Envíame un correo",
     "socialHeading": "Mis redes",
-    "emailLabel": "Enviar correo a Bryan Zavala",
     "email": "dev.bryanzavala@gmail.com",
     "backLink": "Volver al inicio",
     "availability": "Disponible para nuevas oportunidades",
@@ -189,8 +188,8 @@
         "name": {
           "required": "Escribe tu nombre.",
           "invalid": "El nombre no es válido.",
-          "tooShort": "El nombre es demasiado corto.",
-          "tooLong": "El nombre es demasiado largo."
+          "tooShort": "El nombre debe tener al menos 2 caracteres.",
+          "tooLong": "El nombre no puede superar los 100 caracteres."
         },
         "email": {
           "required": "Escribe tu correo electrónico.",
@@ -201,8 +200,8 @@
         "message": {
           "required": "Escribe un mensaje.",
           "invalid": "El mensaje no es válido.",
-          "tooShort": "El mensaje es demasiado corto.",
-          "tooLong": "El mensaje es demasiado largo."
+          "tooShort": "El mensaje debe tener al menos 10 caracteres.",
+          "tooLong": "El mensaje no puede superar los 2000 caracteres."
         }
       },
       "formErrors": {
